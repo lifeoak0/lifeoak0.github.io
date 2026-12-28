@@ -79,6 +79,25 @@ try {
   await page.goto(origin + "/zh/");
   await get("canvas[aria-label]").waitFor();
   await page.waitForTimeout(400);
+  await shot("home");
+  if (process.env.SHARE_PREVIEW) {
+    await page.setViewportSize({ width: 1200, height: 630 });
+    const style = await page.addStyleTag({
+      content: `
+        nav,.tools,.actions,.heroBase,.surface figcaption,#home:before { display:none!important }
+        #home { min-height:calc(630px - var(--header)); padding:0 }
+        .surface { width:81%; right:-5% }
+        .intro { margin-top:-5% }
+        .role { font-size:17px }
+        .wrap.navbar { margin:0 30px }
+      `,
+    });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(350);
+    await page.screenshot({ path: process.env.SHARE_PREVIEW });
+    await style.evaluate((el) => el.remove());
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
   await click(".language");
   await page.waitForURL("**/en/");
   await page.waitForTimeout(300);
@@ -130,6 +149,22 @@ try {
     }
     await click(".filters button");
     await shot("projects" + lang);
+    await click(".pager button:last-child");
+    await page.waitForFunction(
+      () => document.querySelector(".gallery").scrollLeft > 100,
+    );
+    await click(".pager button:first-child");
+    await page.waitForFunction(
+      () => document.querySelector(".gallery").scrollLeft === 0,
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+    await get(".pager").getByText("1 / 10").waitFor();
+    await click(".pager button:last-child");
+    await get(".pager").getByText("2 / 10").waitFor();
+    await get(".filters button").nth(1).click();
+    await get(".pager").getByText("1 / 3").waitFor();
+    await click(".filters button");
+    await page.setViewportSize({ width: 1440, height: 900 });
     await click(".project .inline");
     await page.waitForURL("**/projects/bess/");
     const thesisTitle = await get("h1").textContent();

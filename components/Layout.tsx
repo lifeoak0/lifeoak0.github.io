@@ -25,16 +25,6 @@ import {
   dictionaries,
 } from "../lib/content";
 
-export function Mark() {
-  return (
-    <svg width="38" height="32" viewBox="4 8 39 32" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M5 10h8l5 9-4 7zm18 0h8L16 38H8zm11 0h8L30 31h12l-4 7H18z"
-      />
-    </svg>
-  );
-}
 export function CopyButton({
   value,
   t,
@@ -293,7 +283,7 @@ export function Layout({
             href={home ? "#top" : root}
             onClick={() => open(false)}
           >
-            <Mark /> {dictionaries.en.name}
+            <span>{t.folio.signature}</span> <b>{dictionaries.zh.name}</b>
           </a>
           <nav className={menu ? "expanded" : ""} aria-label={t.menu}>
             {Object.entries(t.nav).map(([id, label]) => (

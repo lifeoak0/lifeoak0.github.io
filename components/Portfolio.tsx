@@ -1,6 +1,9 @@
-import { useState, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import {
-  MapPin,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
   FileText,
   ChevronDown,
   Code2,
@@ -9,7 +12,6 @@ import {
   ChartLine,
   Languages,
   Activity,
-  FolderOpen,
 } from "lucide-react";
 import {
   config,
@@ -263,49 +265,125 @@ function Filters({
 }
 function Projects({ lang, t, curves }: Props) {
   const [filter, set] = useState(0);
+  const rail = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(1);
+  useEffect(() => {
+    const twoUp = matchMedia("(min-width:961px)");
+    const sync = () => setVisible(twoUp.matches ? 2 : 1);
+    sync();
+    twoUp.addEventListener("change", sync);
+    return () => twoUp.removeEventListener("change", sync);
+  }, []);
+  function step(dir: number) {
+    const row = rail.current!;
+    const target = row.children[index + dir] as HTMLElement | undefined;
+    if (target)
+      row.scrollTo({
+        left: target.offsetLeft,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  }
   const list = t.projects.filter(
     (p) => !filter || p.categories.includes(filter),
   );
   return (
     <section id="projects" data-nav="projects">
-      <Title name="projects" t={t} />
-      <Filters current={filter} set={set} labels={t.filters} />
+      <div className="galleryHead">
+        <Title name="projects" t={t} />
+        {list.length > visible && (
+          <div className="pager">
+            <button
+              className="icon"
+              aria-label={t.folio.prev}
+              disabled={!index}
+              onClick={() => step(-1)}
+            >
+              <ArrowLeft />
+            </button>
+            <span aria-live="polite">
+              {index + 1}
+              {visible === 2 && <>–{index + 2}</>} / {list.length}
+            </span>
+            <button
+              className="icon"
+              aria-label={t.folio.next}
+              disabled={index >= list.length - visible}
+              onClick={() => step(1)}
+            >
+              <ArrowRight />
+            </button>
+          </div>
+        )}
+      </div>
+      <Filters
+        current={filter}
+        set={(i) => {
+          set(i);
+          setIndex(0);
+        }}
+        labels={t.filters}
+      />
       {!list.length && <p role="status">{t.none}</p>}
-      {list.map((p) => {
-        const href = pathFor(lang, "projects", p.id);
-        return (
-          <article className="project" key={p.id}>
-            <div className="art">
-              <Cover {...{ p, t, curves }} />
-              <a href={href} aria-label={p.title} className="coverLink" />
-            </div>
-            <div>
-              <div className="meta">
-                {p.kind}
-                {p.date && <time>{p.date}</time>}
-                {p.status && <span>{p.status}</span>}
+      <div
+        key={filter}
+        className="gallery"
+        ref={rail}
+        aria-label={t.folio.gallery}
+        role="region"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const next = el.children[1] as HTMLElement | undefined;
+          if (next)
+            setIndex(
+              Math.max(
+                0,
+                Math.min(
+                  list.length - visible,
+                  Math.round(el.scrollLeft / next.offsetLeft),
+                ),
+              ),
+            );
+        }}
+      >
+        {list.map((p) => {
+          const href = pathFor(lang, "projects", p.id);
+          return (
+            <article className="project" key={p.id}>
+              <div className="art">
+                <Cover {...{ p, t, curves }} />
+                <a href={href} aria-label={p.title} className="coverLink" />
               </div>
-              <h3>
-                <a href={href}>{p.title}</a>
-              </h3>
-              <p>{p.summary}</p>
-              <Tags items={p.stack} />
-              <div className="row">
-                <a className="inline" href={href}>
-                  {t.details}
-                </a>
-                {p.id === "bess" && (
-                  <a className="inline" href="#lab">
-                    <Activity size={17} />
-                    {t.titles.lab}
+              <div>
+                <div className="meta">
+                  {p.kind}
+                  {p.date && <time>{p.date}</time>}
+                  {p.status && <span>{p.status}</span>}
+                </div>
+                <h3>
+                  <a href={href}>{p.title}</a>
+                </h3>
+                <p>{p.summary}</p>
+                <Tags items={p.stack} />
+                <div className="row">
+                  <a className="inline" href={href}>
+                    {t.details}
                   </a>
-                )}
-                <Links p={p} t={t} />
+                  {p.id === "bess" && (
+                    <a className="inline" href="#lab">
+                      <Activity size={17} />
+                      {t.titles.lab}
+                    </a>
+                  )}
+                  <Links p={p} t={t} />
+                </div>
               </div>
-            </div>
-          </article>
-        );
-      })}
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -439,60 +517,107 @@ function Blog({ t, posts }: Props) {
     </section>
   );
 }
+function Topic({ t, paused }: { t: Copy; paused: boolean }) {
+  const [current, change] = useState(0);
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) change((i) => (i + 1) % t.folio.topics.length);
+    }, 4200);
+    return () => clearInterval(timer);
+  }, [paused, t.folio.topics.length]);
+  return (
+    <div className="topic" aria-label={t.folio.topics.join(", ")}>
+      <span key={current} aria-hidden="true">
+        {t.folio.topics[current]}
+        <svg
+          viewBox="0 0 34 34"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.1"
+        >
+          {current === 0 ? (
+            <>
+              <circle cx="17" cy="17" r="13" strokeDasharray="1.5 2" />
+              <circle cx="17" cy="17" r="3" fill="currentColor" />
+            </>
+          ) : current === 1 ? (
+            <path d="M1 17 Q5 17 8 6 T15 17 T22 17 T29 17 H33" />
+          ) : current === 2 ? (
+            <>
+              <path d="M4 29L12 10L25 19L30 5" />
+              <circle cx="12" cy="10" r="3" />
+              <circle cx="25" cy="19" r="3" />
+            </>
+          ) : (
+            <>
+              <ellipse
+                cx="17"
+                cy="17"
+                rx="16"
+                ry="7"
+                transform="rotate(-40 17 17)"
+              />
+              <ellipse
+                cx="17"
+                cy="17"
+                rx="16"
+                ry="7"
+                transform="rotate(40 17 17)"
+              />
+            </>
+          )}
+        </svg>
+      </span>
+    </div>
+  );
+}
 export function Home(props: Props) {
   const { t, lang, posts } = props,
     [lab, open] = useState(false);
+  const [paused, pause] = useState(true);
+  const portrait = config.hero === "portrait" && config.portrait;
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => pause(motion.matches);
+    sync();
+    motion.addEventListener("change", sync);
+    return () => motion.removeEventListener("change", sync);
+  }, []);
   return (
     <>
-      <section id="home">
+      <section id="home" data-label={t.folio.index}>
         <div className="hero">
           <div className="intro">
-            <div className="hello">{t.hi}</div>
-            <h1>
-              {lang === "zh" && (
-                <span className="han">
-                  {t.first}
-                  <em>。</em>
-                </span>
-              )}
-              <span className="latin">
-                {dictionaries.en.first}
-                <em>.</em>
-              </span>
-            </h1>
+            <h1>{t.folio.signature}</h1>
+            <Topic t={t} paused={paused || !!portrait} />
             <p className="role">
+              {t.folio.school}
+              <span> · </span>
               {t.role}
-              {t.focus && (
-                <>
-                  <i>/</i>
-                  {t.focus}
-                </>
-              )}
             </p>
-            <p className="bio">{t.bio}</p>
-            <div className="place">
-              <MapPin size={17} />
-              {t.place}
-            </div>
             <div className="actions">
               <a className="btn primary" href="#projects">
-                <FolderOpen />
-                {t.view}
+                {t.folio.go}
+                <ArrowUpRight />
               </a>
               <CV {...{ lang, t }} />
             </div>
-            <Social t={t} small />
           </div>
-          {config.hero === "portrait" && config.portrait ? (
+          {portrait ? (
             <img src={config.portrait} alt={t.name} className="portrait" />
           ) : (
-            <Surface t={t} />
+            <Surface t={t} paused={paused} toggle={() => pause((v) => !v)} />
           )}
         </div>
-        <a className="scroll" href="#about">
-          <span />
-          <span>{t.scroll}</span>
-        </a>
+        <div className="heroBase">
+          <Social t={t} small />
+          <a className="scroll" href="#about" aria-label={t.scroll}>
+            <ArrowDown />
+          </a>
+          <span>{t.place}</span>
+        </div>
       </section>
       <section id="about" data-nav="about" className="split">
         <div>

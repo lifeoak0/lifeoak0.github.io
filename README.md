@@ -34,8 +34,9 @@ pnpm start
 | content/profile.json | url 填正式站点源地址，含 https:// 且末尾无斜杠。phone 为带国际区号的电话，email 填公开邮箱，github、linkedin、scholar 填完整 HTTPS 网址。空字符串自动隐藏。 |
 | locales/zh.json 与 locales/en.json | 分别管理中文与英文的姓名、介绍、职业方向、教育、工作、项目、研究、技能与界面文字。两份文件保持同样的字段、记录顺序和 id。 |
 | public/resume/ | 已包含两个 PDF。手动替换时沿用文件名，或更新 profile.resume 的 zh、en 路径。 |
-| public/share.png | 1200 × 630 的社交分享图。若更新姓名或首屏设计，请一并替换。 |
-| public/images/ | 可新建此目录保存有使用权的 WebP 或 AVIF。把 portrait 设置为 /images/portrait.webp 后会显示在关于页，hero 改为 portrait 可替换首屏曲面。保留 surface 可继续使用曲面。 |
+| public/share.png | 1200 × 630 的社交分享图。在本地生产预览运行时，设置环境变量 `SHARE_PREVIEW=public/share.png` 再执行 `pnpm test:browser` 即可从中文首屏重新生成。检查图片后重新构建。 |
+| public/images/ | 可新建此目录保存有使用权的 WebP 或 AVIF。把 portrait 设置为 /images/portrait.webp 后会显示在关于页，hero 改为 portrait 可用照片替换首屏点云。保留 surface 可继续使用点云。 |
+| styles/folio.css | 管理方格底纹、衬线标题、页边编号和项目展廊。首页姓名下方轮换的词组在两份语言文件的 folio.topics 中修改。 |
 | content/blog/ | 每篇文章为本地 Markdown，支持独立语言、草稿和标签。 |
 | lib/model.ts | 只在需要调整演示假设时修改。数值测试在 tests/model.test.mjs。 |
 
@@ -87,7 +88,7 @@ print("Hello")
 
 模型采用单区域功率平衡和一阶调速器，50 Hz、1000 MW 基准。第 2 秒发生负荷阶跃，正值表示负荷增加。下垂控制的指令为 −KΔf，正功率表示放电。功率同时受额定值与该步可充放能量限制。每步以 P × Δt / 3600 从 MWh 电量中扣除，时间步长 0.01 s。频率变化率使用功率平衡的导数，最低点使用截至当前的全部积分点。曲线为便于显示而抽样。页面的模型说明给出方程。
 
-这是教学演示，未考虑网络空间分布、变流器延迟、损耗和电池老化。参数是示例值。项目封面的曲线来自同一模型。首屏参数曲面是交互图形。两者均不代表已验证的毕业设计结果或实际设备性能。
+这是教学演示，未考虑网络空间分布、变流器延迟、损耗和电池老化。参数是示例值。项目封面的曲线来自同一模型。首屏点云是交互图形。两者均不代表已验证的毕业设计结果或实际设备性能。
 
 ## GitHub Pages 部署
 

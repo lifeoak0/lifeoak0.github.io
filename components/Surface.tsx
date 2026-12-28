@@ -1,197 +1,177 @@
-import { Pause, Play, RotateCcw, Activity } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Pause, Play, RotateCcw } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { Copy } from "../lib/content";
-export default function Surface({ t }: { t: Copy }) {
+
+// Sample a moving, twisted ribbon. Scatter stays fixed in material coordinates
+// so individual grains travel with the ribbon rather than flickering each frame.
+function field(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext("2d")!;
+  const compact = matchMedia("(max-width:760px)").matches;
+  const low = compact || navigator.hardwareConcurrency <= 4;
+  const width = compact ? 710 : low ? 960 : 1360;
+  const height = Math.round(width * 0.74);
+  const scale = width / 1000;
+  canvas.width = width;
+  canvas.height = height;
+  const count = low ? 640 : 1220,
+    samples = low ? 65 : 114;
+  const pixels = ctx.createImageData(width, height);
+  const data = pixels.data;
+  const scatter = new Float32Array(count * samples * 3);
+  let seed = 4289;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  const tau = Math.PI * 2;
+  const { cos, sin } = Math;
+  for (let j = 0; j < scatter.length; j += 3) {
+    const radius = Math.sqrt(-2 * Math.log(1 - random()));
+    const a = random() * tau;
+    scatter[j] = radius * cos(a);
+    scatter[j + 1] = radius * sin(a);
+    scatter[j + 2] = random() - 0.5;
+  }
+  function paint(time: number, yaw: number, pitch: number) {
+    data.fill(0);
+    const turn = yaw + 0.17 * sin(time * 0.54);
+    const c = cos(turn),
+      s = sin(turn);
+    const tilt = pitch + 0.14 * sin(time * 0.64 + 0.2);
+    const ct = cos(tilt),
+      st = sin(tilt);
+    let j = 0,
+      markerX = 0,
+      markerY = 0;
+    for (let k = 0; k < count; k++) {
+      const u = (tau * k) / count;
+      const a = u + time * 0.21;
+      const phase = 2 * a - time * 0.7;
+      const r = 1 + 0.095 * sin(3 * a + 0.35 * time) + 0.05 * cos(phase);
+      const x = 327 * cos(a) * r + 38 * sin(2 * a + time * 0.42);
+      const y =
+        -198 * sin(a) * r -
+        53 * sin(2 * a + 0.48 * cos(time)) +
+        32 * cos(3 * a + time * 0.47);
+      const z = 175 * sin(2 * a + 0.86 + time * 0.37);
+      const rx = x * c + z * s,
+        ry = y * ct + (z * c - x * s) * st;
+      const px = scale * (500 + rx),
+        py = scale * (375 + ry);
+      // Project the changing cross-section into the plane of the canvas.
+      const twist = 2 * a + 0.55 + time * 0.38;
+      const spread = 12 + 72 * (0.5 + 0.5 * cos(twist)) ** 1.3;
+      const across = spread * cos(a - 0.32) * scale,
+        down = -spread * sin(a - 0.32) * scale;
+      const haze = (7 + 25 * (1 + sin(3 * a + time * 0.63))) * scale;
+      const depth = cos(a + time * 0.69);
+      const strength = (low ? 155 : 150) * (0.86 + 0.3 * depth);
+      const verticalHaze = haze * (0.54 + 0.42 * sin(phase));
+      if (k === 0) {
+        markerX = px;
+        markerY = py;
+      }
+      for (let m = 0; m < samples; m++) {
+        const g = scatter[j++],
+          h = scatter[j++],
+          q = scatter[j++];
+        const edge = 0.85 + 0.5 * q;
+        const bx = px + g * across * edge + h * haze * 0.78 + q * 4;
+        const by = py + g * down * edge + h * verticalHaze + q * 3;
+        if (bx < 1 || bx >= width - 1 || by < 1 || by >= height - 1) continue;
+        const ix = bx | 0,
+          iy = by | 0;
+        const dx = bx - ix,
+          dy = by - iy;
+        const v = strength * (0.94 + 0.6 * q);
+        const i = (ix + iy * width) * 4 + 3;
+        data[i] += v * (1 - dx) * (1 - dy);
+        data[i + 4] += v * dx * (1 - dy);
+        data[i + width * 4] += v * (1 - dx) * dy;
+        data[i + width * 4 + 4] += v * dx * dy;
+      }
+    }
+    ctx.putImageData(pixels, 0, 0);
+    ctx.fillStyle = "#080808";
+    ctx.fillRect(
+      markerX - 4 * scale,
+      markerY - 4 * scale,
+      8 * scale,
+      8 * scale,
+    );
+  }
+  return { paint, delay: low ? 60 : 36 };
+}
+
+type Props = { t: Copy; paused: boolean; toggle: () => void };
+export default function Surface({ t, paused, toggle }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const rotation = useRef({
-    angle: 0,
-    tilt: 0,
-    drag: false,
+  const state = useRef({
+    yaw: 0,
+    pitch: 0,
+    time: 0,
     x: 0,
     y: 0,
-    time: 0,
+    drag: false,
+    dx: 0,
+    dy: 0,
   });
-  const [paused, setPaused] = useState(false);
   const redraw = useRef(() => {});
   useEffect(() => {
-    const el = canvas.current!,
-      ctx = el.getContext("2d")!;
-    const r = rotation.current;
-    const low = innerWidth < 760 || navigator.hardwareConcurrency <= 4;
+    const el = canvas.current!;
+    const { paint, delay } = field(el);
+    const r = state.current;
     let frame = 0,
       last = 0,
-      visible = false;
-    const draw = () => {
-      const dark = document.documentElement.dataset.theme === "dark";
-      const color = dark ? "96,165,250" : "37,99,235";
-      const ink = dark ? "164,177,197" : "102,119,145";
-      const blue = (a: number) => "rgba(" + color + "," + a + ")";
-      const gray = (a: number) => "rgba(" + ink + "," + a + ")";
-      const scale = (Math.min(2, devicePixelRatio || 1) * el.clientWidth) / 640;
-      if (!scale) return;
-      if (el.width !== Math.round(640 * scale)) {
-        el.width = Math.round(640 * scale);
-        el.height = Math.round(510 * scale);
-      }
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      ctx.clearRect(0, 0, 640, 510);
-      const angle = 0.56 + r.angle,
-        tilt = 0.44 + r.tilt,
-        c = Math.cos(angle),
-        s = Math.sin(angle),
-        time = r.time;
-      type Point = [number, number];
-      function project(x: number, y: number, z: number): Point {
-        return [
-          320 + 215 * (c * x - s * y),
-          252 + 215 * tilt * (s * x + c * y) - z * 143,
-        ];
-      }
-      function height(x: number, y: number) {
-        const wave = 0.095 * Math.sin(time);
-        return (
-          1.22 *
-            Math.exp(-((x - 0.26 + wave) ** 2 * 4 + (y + 0.41) ** 2 * 3.8)) +
-          0.88 * Math.exp(-((x + 0.53) ** 2 * 5 + (y - 0.31 - wave) ** 2 * 5)) -
-          0.64 * Math.exp(-((x - 0.28) ** 2 * 4.8 + (y - 0.48) ** 2 * 5)) -
-          0.3 * Math.exp(-((x + 0.74) ** 2 * 4 + (y + 0.56) ** 2 * 6)) +
-          0.14 * Math.sin(4 * x + 3 * y + time) -
-          0.04
-        );
-      }
-      function path(points: Point[], stroke: string, w: number, fill?: string) {
-        ctx.beginPath();
-        points.forEach(([x, y], i) =>
-          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y),
-        );
-        if (fill) {
-          ctx.fillStyle = fill;
-          ctx.fill();
-        }
-        ctx.lineWidth = w;
-        ctx.strokeStyle = stroke;
-        ctx.stroke();
-      }
-      function dot([x, y]: Point, r: number, a = 1) {
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, 7);
-        ctx.fillStyle = blue(a);
-        ctx.fill();
-      }
-      function label(p: Point, txt: string) {
-        ctx.font = "italic 17px Georgia";
-        ctx.fillStyle = gray(0.96);
-        ctx.fillText(txt, p[0] + 6, p[1] - 6);
-      }
-      const axis = -0.75;
-      for (let k = -10; k <= 10; k++) {
-        const i = k / 10;
-        path([project(i, -1, axis), project(i, 1, axis)], gray(0.2), 0.58);
-        path([project(-1, i, axis), project(1, i, axis)], gray(0.2), 0.58);
-      }
-      ctx.setLineDash([4, 5]);
-      const origin = project(-1, 1, axis);
-      for (const [x, y, z, name] of [
-        [1.21, 1, axis, "x"],
-        [-1, -1.19, axis, "y"],
-        [-1, 1, 1.28, "z"],
-      ] as const) {
-        const end = project(x, y, z);
-        path([origin, end], gray(0.75), 1);
-        label(end, name);
-      }
-      ctx.setLineDash([]);
-      const N = low ? 54 : 84;
-      const row = (j: number) =>
-        Array.from({ length: N + 1 }, (_, i) => {
-          const x = (i * 2) / N - 1,
-            y = (j * 2) / N - 1;
-          return project(x, y, height(x, y));
-        });
-      let prev = row(0);
-      for (let j = 1; j <= N; j++) {
-        const line = row(j);
-        path(
-          [...prev, ...line.slice().reverse(), prev[0]],
-          blue(0.16),
-          0.5,
-          dark ? "rgba(12,21,38,.74)" : "rgba(240,246,255,.74)",
-        );
-        path(line, blue(0.74), 0.88);
-        ctx.beginPath();
-        for (let i = 0; i <= N; i++) {
-          ctx.moveTo(...prev[i]);
-          ctx.lineTo(...line[i]);
-        }
-        ctx.lineWidth = 0.74;
-        ctx.strokeStyle = blue(0.63);
-        ctx.stroke();
-        prev = line;
-      }
-      for (const [x, y] of [
-        [0.26 - 0.095 * Math.sin(time), -0.41],
-        [-0.53, 0.31 + 0.095 * Math.sin(time)],
-        [0.68, 0.52],
-      ]) {
-        const p = project(x, y, height(x, y));
-        ctx.setLineDash([3, 5]);
-        path([p, project(x, y, axis)], blue(0.6), 0.9);
-        ctx.setLineDash([]);
-        dot(p, 11, 0.14);
-        dot(p, 4.4);
-        dot(project(x, y, axis), 2.5, 0.75);
-      }
-    };
+      visible = false,
+      dx = 0,
+      dy = 0;
+    const draw = () => paint(r.time, r.yaw + dx, r.pitch + dy);
     redraw.current = draw;
-    const animate = (ms: number) => {
-      if (!visible || paused) return;
-      if (ms - last >= (low ? 65 : 40)) {
-        r.time += Math.min(80, ms - last) * 0.00043;
-        last = ms;
+    const loop = (now: number) => {
+      if (!visible || paused || document.hidden) return;
+      if (now - last >= delay) {
+        r.time += Math.min(80, now - last) * 0.00067;
+        dx += 0.09 * (r.dx - dx);
+        dy += 0.09 * (r.dy - dy);
+        last = now;
         draw();
       }
-      frame = requestAnimationFrame(animate);
+      frame = requestAnimationFrame(loop);
+    };
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      loop(performance.now());
     };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      cancelAnimationFrame(frame);
-      if (visible) animate(performance.now());
+      sync();
     });
     io.observe(el);
-    const ro = new ResizeObserver(draw);
-    ro.observe(el);
-    const mo = new MutationObserver(draw);
-    mo.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
+    document.addEventListener("visibilitychange", sync);
     draw();
     return () => {
       cancelAnimationFrame(frame);
       io.disconnect();
-      ro.disconnect();
-      mo.disconnect();
+      document.removeEventListener("visibilitychange", sync);
     };
   }, [paused]);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
-  }, []);
-  function rotate(dx: number, dy: number) {
-    const r = rotation.current;
-    r.angle = Math.max(-0.41, Math.min(0.64, r.angle + dx));
-    r.tilt = Math.max(-0.2, Math.min(0.04, r.tilt + dy));
+  function move(x: number, y: number) {
+    const r = state.current;
+    r.yaw += x;
+    r.pitch = Math.min(0.69, Math.max(-0.69, r.pitch + y));
     redraw.current();
   }
   return (
     <figure className="surface">
       <canvas
         ref={canvas}
-        tabIndex={0}
+        role="img"
         aria-label={t.surface}
         title={t.surface}
-        role="img"
+        tabIndex={0}
         onPointerDown={(e) => {
-          Object.assign(rotation.current, {
+          Object.assign(state.current, {
             drag: true,
             x: e.clientX,
             y: e.clientY,
@@ -199,49 +179,60 @@ export default function Surface({ t }: { t: Copy }) {
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
-          const r = rotation.current;
+          const r = state.current;
           if (r.drag) {
-            rotate((e.clientX - r.x) / 260, (e.clientY - r.y) / 550);
+            move((e.clientX - r.x) / 250, (e.clientY - r.y) / 330);
             r.x = e.clientX;
             r.y = e.clientY;
+          } else if (!paused && e.pointerType === "mouse") {
+            const box = e.currentTarget.getBoundingClientRect();
+            r.dx = ((e.clientX - box.left) / box.width - 0.5) * 0.53;
+            r.dy = ((e.clientY - box.top) / box.height - 0.5) * 0.54;
           }
         }}
-        onLostPointerCapture={() => (rotation.current.drag = false)}
+        onPointerLeave={() => {
+          state.current.dx = 0;
+          state.current.dy = 0;
+        }}
+        onLostPointerCapture={() => {
+          state.current.drag = false;
+        }}
         onKeyDown={(e) => {
           if (e.key.startsWith("Arrow")) {
             e.preventDefault();
-            rotate(
-              e.key === "ArrowLeft" ? -0.09 : e.key === "ArrowRight" ? 0.09 : 0,
-              e.key === "ArrowUp" ? -0.04 : e.key === "ArrowDown" ? 0.04 : 0,
+            move(
+              e.key === "ArrowLeft" ? -0.1 : e.key === "ArrowRight" ? 0.1 : 0,
+              e.key === "ArrowUp" ? -0.07 : e.key === "ArrowDown" ? 0.07 : 0,
             );
           }
         }}
       />
       <figcaption>
-        <span>
-          <Activity size={17} /> z = f(x, y, t)
-        </span>
-        <div>
-          <button
-            className="icon"
-            aria-label={paused ? t.play : t.pause}
-            title={paused ? t.play : t.pause}
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? <Play /> : <Pause />}
-          </button>
-          <button
-            className="icon"
-            title={t.reset}
-            aria-label={t.reset}
-            onClick={() => {
-              Object.assign(rotation.current, { angle: 0, tilt: 0, time: 0 });
-              redraw.current();
-            }}
-          >
-            <RotateCcw />
-          </button>
-        </div>
+        <button
+          className="icon"
+          aria-label={paused ? t.play : t.pause}
+          title={paused ? t.play : t.pause}
+          onClick={toggle}
+        >
+          {paused ? <Play /> : <Pause />}
+        </button>
+        <button
+          className="icon"
+          title={t.reset}
+          aria-label={t.reset}
+          onClick={() => {
+            Object.assign(state.current, {
+              yaw: 0,
+              pitch: 0,
+              dx: 0,
+              dy: 0,
+              time: 0,
+            });
+            redraw.current();
+          }}
+        >
+          <RotateCcw />
+        </button>
       </figcaption>
     </figure>
   );

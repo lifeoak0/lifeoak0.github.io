@@ -1,17 +1,17 @@
 @import "katex/dist/katex.min.css";
 @import "highlight.js/styles/github-dark.css";
 :root {
-  --bg: #fafafa;
-  --ink: #171717;
+  --bg: #fdfdfc;
+  --ink: #222321;
   --sub: #737373;
   --muted: #61646a;
   --copy: #464950;
   --line: #e5e5e5;
-  --blue: #2563eb;
+  --blue: #383934;
   --card: #fff;
   --soft: #f1f2f4;
-  --grid: #d4deec;
-  --header: 76px;
+  --grid: rgba(70, 60, 35, 0.028);
+  --header: 58px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -21,10 +21,10 @@
   --muted: #a3a3a3;
   --copy: #c9cbd0;
   --line: #262626;
-  --blue: #60a5fa;
+  --blue: #dfdfda;
   --card: #141414;
   --soft: #191a1e;
-  --grid: #293548;
+  --grid: rgba(240, 240, 230, 0.035);
   color-scheme: dark;
 }
 * {
@@ -138,8 +138,8 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  background: transparent;
+  border-bottom: 1px solid transparent;
 }
 header.sticky {
   background: color-mix(in srgb, var(--bg) 90%, transparent);
@@ -153,7 +153,6 @@ nav,
 .btn,
 .icon,
 .actions,
-.place,
 .scroll,
 .inline,
 .social,
@@ -170,8 +169,6 @@ footer a,
 .toggle,
 .legend,
 .surface figcaption,
-.surface figcaption > *,
-.hello,
 .eyebrow,
 .tags,
 .options button {
@@ -189,9 +186,7 @@ footer a,
   letter-spacing: -0.045em;
   gap: 12px;
 }
-.brand svg {
-  width: 35px;
-}
+
 nav {
   gap: clamp(22px, 3vw, 44px);
   margin-left: 3%;
@@ -300,7 +295,7 @@ nav .btn,
   padding: 6px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 2px;
   box-shadow: 0 10px 24px #0b163410;
 }
 .options button {
@@ -322,84 +317,6 @@ nav .btn,
   transform-origin: left;
   transform: scaleX(0);
 }
-#home {
-  min-height: clamp(700px, calc(100svh - var(--header) - 1px), 950px);
-  display: grid;
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  padding: 56px 0 30px;
-}
-.hero {
-  display: grid;
-  grid-template-columns: 53% 47%;
-  align-items: center;
-  gap: 0;
-}
-.hello {
-  font-size: 1.1875rem;
-  letter-spacing: 0.035em;
-  font-weight: 530;
-  gap: 14px;
-}
-.hello:before,
-.eyebrow:before {
-  content: "";
-  display: block;
-  width: 32px;
-  height: 2px;
-  background: var(--blue);
-}
-.intro h1 {
-  font-weight: 700;
-  margin: 19px 0 29px;
-  line-height: 1.04;
-}
-.intro h1 span {
-  display: block;
-  animation: appear 0.34s both;
-}
-.han {
-  font-size: clamp(5rem, 7.4vw, 6.75rem);
-  letter-spacing: -0.065em;
-  margin: 0 0 3px -0.04em;
-}
-em {
-  color: var(--blue);
-  font-style: normal;
-}
-.latin {
-  font-size: clamp(4.5rem, 6.9vw, 6.35rem);
-  letter-spacing: -0.077em;
-  margin-left: -0.045em;
-  font-weight: 660;
-  animation-delay: 0.09s !important;
-}
-.role {
-  color: var(--ink);
-  font-size: clamp(1.04rem, 1.4vw, 1.31rem);
-  font-weight: 550;
-  line-height: 1.55;
-}
-.role i {
-  font-style: normal;
-  margin: 0 14px;
-  color: var(--blue);
-  font-weight: 400;
-}
-.bio {
-  font-size: 1.035rem;
-  line-height: 1.95;
-  color: var(--muted);
-  max-width: 33em;
-  margin-top: 17px;
-  width: 93%;
-}
-.place {
-  font-size: 0.91rem;
-  color: var(--muted);
-  margin-top: 20px;
-  gap: 8px;
-}
 .actions {
   margin-top: 32px;
   gap: 14px;
@@ -414,103 +331,12 @@ em {
   min-height: 44px;
   overflow-wrap: anywhere;
 }
-.surface {
-  position: relative;
-  width: 111%;
-  margin-left: -6%;
-  isolation: isolate;
-}
-.surface:before {
-  content: "";
-  position: absolute;
-  inset: -8% -3% 2%;
-  background: radial-gradient(var(--grid) 0.9px, transparent 1.15px) center /
-    21px 21px;
-  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 73%);
-  z-index: -1;
-}
-.surface canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 640/510;
-  cursor: grab;
-  touch-action: pan-y;
-}
-.surface canvas:active {
-  cursor: grabbing;
-}
-.surface figcaption {
-  margin: 10px auto 0;
-  justify-content: space-between;
-  width: 77%;
-  font:
-    0.82rem Jet,
-    monospace;
-  color: var(--muted);
-}
-.surface figcaption span svg {
-  color: var(--blue);
-}
-.surface figcaption div {
-  gap: 8px;
-}
-.surface .icon {
-  border: 1px solid var(--line);
-  width: 36px;
-  height: 36px;
-  background: var(--card);
-}
-.surface .icon svg {
-  width: 15px;
-  height: 15px;
-}
-.surface .icon:hover {
-  border-color: var(--blue);
-}
 .portrait {
   width: 85%;
   margin: auto;
   max-height: 560px;
   object-fit: cover;
-  border-radius: 16px;
-}
-.scroll {
-  width: max-content;
-  justify-self: center;
-  color: var(--muted);
-  font-size: 0.8rem;
-  gap: 9px;
-  margin-top: 32px;
-}
-.scroll span:first-child {
-  width: 15px;
-  height: 23px;
-  border-radius: 10px;
-  border: 1.5px solid var(--sub);
-  display: flex;
-  justify-content: center;
-}
-.scroll span:first-child:after {
-  content: "";
-  width: 2px;
-  height: 6px;
-  background: var(--muted);
-  margin-top: 4px;
-  border-radius: 2px;
-  animation: scroll 2s infinite;
-}
-:lang(en) .role {
-  font-size: clamp(1.12rem, 1.62vw, 1.5rem);
-  letter-spacing: -0.033em;
-}
-:lang(en) .role i {
-  display: block;
-  font-size: 0;
-  margin: 0;
-}
-:lang(en) .bio {
-  line-height: 1.75;
+  border-radius: 0;
 }
 :lang(en) .eyebrow {
   font-size: 0;
@@ -661,14 +487,7 @@ summary {
   border-radius: 22px;
   font-size: 0.93rem;
 }
-.project {
-  display: grid;
-  grid-template-columns: 50% 1fr;
-  gap: 5%;
-  align-items: center;
-  padding: 36px 0;
-  border-top: 1px solid var(--line);
-}
+
 .project .row {
   margin-top: 12px;
 }
@@ -676,7 +495,7 @@ summary {
 .cover {
   display: block;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 0;
 }
 .cover {
   aspect-ratio: 640/356;
@@ -766,7 +585,7 @@ summary {
   border: 1px solid var(--line);
   padding: 4%;
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 0;
 }
 .controls input[type="range"] {
   appearance: none;
@@ -972,7 +791,9 @@ footer {
 .services strong {
   display: block;
   color: var(--blue);
-  font: 1rem/1.65 Jet, monospace;
+  font:
+    1rem/1.65 Jet,
+    monospace;
 }
 .services dd {
   margin: 0;
@@ -1048,8 +869,7 @@ footer {
 .seen {
   animation: appear 0.32s both;
 }
-.intro,
-.surface {
+.intro {
   animation: appear 0.3s both;
 }
 @media (max-width: 1170px) {
@@ -1062,18 +882,6 @@ footer {
   nav {
     gap: 24px;
     margin: 0;
-  }
-  .role i {
-    margin: 0 8px;
-  }
-  .role {
-    font-size: 1.04rem;
-  }
-  .bio {
-    font-size: 1rem;
-  }
-  .surface {
-    width: 108%;
   }
   .labPanel {
     grid-template-columns: 36% minmax(0, 1fr);
@@ -1106,29 +914,12 @@ footer {
   .menu {
     display: flex;
   }
-  .latin {
-    font-size: 7.65vw;
-  }
-  .han {
-    font-size: 5rem;
-  }
-  .role i {
-    font-size: 0;
-    display: block;
-  }
-  .surface {
-    margin: 0 0 0 -4%;
-    width: 111%;
-  }
   .btn {
     padding: 0 16px;
   }
   .project,
   .split {
     gap: 5%;
-  }
-  .project {
-    grid-template-columns: 44% 1fr;
   }
   .labPanel {
     grid-template-columns: minmax(0, 1fr);
@@ -1154,9 +945,7 @@ footer {
     font-size: 1rem;
     gap: 8px;
   }
-  .brand svg {
-    width: 29px;
-  }
+
   .tools > .btn {
     display: none;
   }
@@ -1174,52 +963,9 @@ footer {
     width: 38px;
     height: 44px;
   }
-  #home {
-    padding: 48px 0 24px;
-    min-height: auto;
-  }
-  .hero,
-  .split,
-  .project {
+  .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
-  }
-  .hello {
-    font-size: 1rem;
-  }
-  .hello:before {
-    width: 24px;
-  }
-  .intro h1 {
-    margin: 16px 0 22px;
-  }
-  .han {
-    font-size: clamp(4rem, 17vw, 5.6rem);
-  }
-  .latin {
-    font-size: clamp(2.85rem, 13.6vw, 5.5rem);
-  }
-  .role {
-    font-size: clamp(0.94rem, 3.85vw, 1.1rem);
-    line-height: 1.7;
-  }
-  :lang(zh) .role i {
-    display: inline;
-    font-size: 1em;
-    margin: 0 6px;
-  }
-  :lang(en) .role {
-    font-size: 1.05rem;
-  }
-  .bio {
-    width: auto;
-    font-size: 1rem;
-    margin-top: 12px;
-    line-height: 1.82;
-  }
-  .place {
-    font-size: 0.86rem;
-    margin-top: 16px;
   }
   .actions {
     gap: 10px;
@@ -1230,25 +976,6 @@ footer {
     padding: 0 16px;
     gap: 7px;
     min-height: 48px;
-  }
-  .intro .btn {
-    flex: 1;
-    padding: 0 9px;
-  }
-  .surface {
-    width: 106%;
-    margin: 0 -3%;
-  }
-  .surface figcaption {
-    width: 88%;
-    margin: 0 auto;
-  }
-  .surface .icon {
-    height: 42px;
-    width: 42px;
-  }
-  .scroll {
-    margin-top: 20px;
   }
   main > section:not(#home) {
     padding: 64px 0;
@@ -1276,15 +1003,8 @@ footer {
     padding: 6px 12px;
     min-height: 44px;
   }
-  .project {
-    gap: 24px;
-    padding: 32px 0;
-  }
   .meta {
     font-size: 0.88rem;
-  }
-  .project h3 {
-    margin-top: 10px;
   }
   .labTop {
     align-items: start;
@@ -1331,18 +1051,8 @@ footer {
   .tools .language {
     padding-right: 6px;
   }
-  .role {
-    font-size: 1rem;
-  }
-  :lang(zh) .role i {
-    font-size: 0;
-    display: block;
-  }
   .btn {
     font-size: 0.875rem;
-  }
-  .intro .btn {
-    padding: 0 5px;
   }
   .labPanel {
     padding: 4%;
@@ -1357,10 +1067,6 @@ footer {
 @media (max-width: 355px) {
   .brand {
     font-size: 0.84rem;
-  }
-  .language svg,
-  .intro .btn svg {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1399,11 +1105,6 @@ footer {
   font-size: 0.8rem;
   white-space: nowrap;
   right: 0;
-}
-.intro .social {
-  margin-top: 12px;
-  font-size: 0.92rem;
-  color: var(--muted);
 }
 .publication {
   border-block: 1px solid var(--line);
@@ -1456,7 +1157,7 @@ footer {
   border: 1px solid var(--line);
   background: var(--card);
   padding: 4%;
-  border-radius: 12px;
+  border-radius: 2px;
 }
 .squatChart figcaption {
   display: flex;
@@ -1517,7 +1218,7 @@ footer {
   margin: 28px 0;
   padding: 4%;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--card);
   font-variant-numeric: tabular-nums;
 }

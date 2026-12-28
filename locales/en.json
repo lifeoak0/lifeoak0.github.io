@@ -8,7 +8,7 @@
   "place": "Lancaster, UK · Beijing, China",
   "langs": "Mandarin Chinese, English (IELTS 7.0)",
   "aboutText": [
-    "I like comparing what a model predicts with what I can observe. At Lancaster I have designed a mobile robot chassis in SolidWorks, examined a biped’s joint motion in Webots and tested power converters on the bench.",
+    "At Lancaster University, I use MATLAB and Simulink to study battery storage and grid frequency control. I have also designed a mobile robot chassis in SolidWorks, analysed the motion of a biped in Webots and tested power converters on the bench.",
     "My dissertation starts with frequency records from Britain’s National Energy System Operator (NESO). I use them to estimate the imbalance between generation and demand. If a battery discharges heavily during one frequency dip, how much support can it provide when the next one arrives?"
   ],
   "career": "Renewables and storage, power systems, energy technology, technical product management, engineering project management and consulting. I am interested in roles in Shanghai and Beijing.",
@@ -483,7 +483,7 @@
   "system": "System",
   "theme": "Theme",
   "scroll": "Scroll down",
-  "surface": "Parametric surface. Drag or use arrow keys to rotate",
+  "surface": "Particle orbit. Drag or use arrow keys to rotate",
   "pause": "Pause",
   "play": "Play",
   "reset": "Reset",
@@ -634,5 +634,20 @@
         "Manages smaller, routine frequency deviations before a fault."
       ]
     ]
+  },
+  "folio": {
+    "signature": "yongcheng liu",
+    "topics": [
+      "energy storage",
+      "control systems",
+      "robotics",
+      "power systems"
+    ],
+    "index": "Home",
+    "prev": "Previous project",
+    "next": "Next project",
+    "gallery": "Featured project gallery",
+    "school": "Lancaster University",
+    "go": "View projects"
   }
 }
