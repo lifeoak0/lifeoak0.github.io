@@ -1,0 +1,70 @@
+{
+  "subtitle": "mechatronic engineering",
+  "headings": [
+    "Education",
+    "Experience",
+    "Dissertation",
+    "Robotics",
+    "Projects",
+    "Publication",
+    "Skills"
+  ],
+  "degree": "BEng (Hons) Mechatronic Engineering",
+  "courses": "Selected modules include Power Engineering, Power Electronics, Robotics and Control, Analogue and Digital Electronics, and Mechatronic Systems and Automation.",
+  "position": "Implementation Engineering Intern",
+  "work": [
+    "Helped deploy and test the inventory system at Beijing City Library. Adjusted camera angles and shelf coverage and tested QR code and RFID recognition.",
+    "Checked local network connections and data transfer between cameras, edge devices and back-end software. Helped diagnose faults and carry out acceptance tests."
+  ],
+  "bess": [
+    "Battery storage for GB grid frequency response",
+    "Independent undergraduate research in progress",
+    "Using MATLAB to estimate equivalent power imbalances from grid frequency records published by Britain’s National Energy System Operator (NESO), accounting for system inertia and load damping.",
+    "Modelling synchronous generators in Simulink with primary droop and secondary integral control. The battery model accounts for state of charge (SOC), power saturation and ramp limits.",
+    "I plan to check the baseline model against measured frequency, then compare fixed droop and SOC-adaptive control under EFR, DC, DM and DR response requirements. Metrics include frequency nadir, recovery time and battery energy throughput."
+  ],
+  "bradley-iii": [
+    "Bradley III biped squat simulation",
+    "Team project",
+    "Rebuilt 13 rigid bodies and 12 actuated joints in Webots from SolidWorks geometry. Wrote a Python controller using inverse kinematics and quintic trajectory interpolation.",
+    "Analysed 3,250 samples in MATLAB. In a 26-second simulation on level ground, the robot crouched 169.75 mm, within 0.25 mm of target. Both feet stayed grounded and final standing height was within 1 mm of the initial value."
+  ],
+  "converters": [
+    "Power converters and DC motor control",
+    "",
+    "Modelled a buck converter in Simulink to match a 92 V photovoltaic array to a 47 V load. A PWM duty ratio of 0.517 produced 47.24 V in simulation.",
+    "Analysed ten boost converter tests. Peak load efficiency was 71.8% including series diodes. Measured a DC motor armature resistance of 2.1 Ω and proposed closed-loop speed control using the torque–speed curve."
+  ],
+  "line-follower": [
+    "Arduino Nano ESP32 line-following robot",
+    "",
+    "Designed a two-level chassis and battery housing in SolidWorks. Integrated motor control with light and ultrasonic sensors for differential steering, obstacle avoidance and controlled stopping."
+  ],
+  "circuits": [
+    "Analogue circuits and three-phase loads",
+    "",
+    "Modelled RC and RL filters and RLC transients in LTspice. Varied a single load in a star-connected system to examine current imbalance and neutral displacement."
+  ],
+  "band-pass-filter": [
+    "1.2 GHz band-pass filter",
+    "",
+    "Designed a third-order Butterworth filter. To account for 6 dB of passband loss, measured the half-power points relative to the peak and verified a bandwidth of about 90 MHz in LTspice."
+  ],
+  "net-zero": [
+    "Net-zero options for Morecambe Bay",
+    "",
+    "Assessed local tidal stream resources and wrote the team’s conclusions. Our comparison of deployment constraints led us to propose offshore wind with vanadium flow batteries."
+  ],
+  "stocksense": [
+    "StockSense kitchen inventory",
+    "Team project",
+    "Analysed UK food waste data from WRAP in MATLAB. Estimated household savings under three waste reduction scenarios to inform the pricing of a weight-based inventory system."
+  ],
+  "paper": "First author · EI",
+  "skills": [
+    ["Programming", "Python, NumPy, pandas, Matplotlib, C/C++, Excel"],
+    ["Engineering", "MATLAB, Simulink, SolidWorks, Webots, LTspice, Multisim"],
+    ["Digital design", "Basic Verilog and VHDL"],
+    ["Languages", "Mandarin Chinese and English (IELTS 7.0)"]
+  ]
+}

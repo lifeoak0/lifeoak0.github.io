@@ -1,0 +1,267 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --serif: Lora, "Noto Serif SC", SimSun, serif;
+  --line: #b5b6b0;
+  --ink: #191b18;
+  --sub: #555951;
+  --mono: Consolas, monospace;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    400 10.35pt/1.65 Inter,
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    sans-serif;
+  print-color-adjust: exact;
+}
+.sheet {
+  position: relative;
+  width: 210mm;
+  height: 296.8mm;
+  break-after: page;
+  padding: 0 13.5mm;
+  display: flex;
+  flex-direction: column;
+}
+.sheet:last-child {
+  break-after: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+header,
+.running {
+  position: relative;
+  margin-inline: -13.5mm;
+  padding-inline: 13.5mm;
+  background-image:
+    linear-gradient(#f1f2ef 1px, transparent 1px),
+    linear-gradient(90deg, #f1f2ef 1px, transparent 1px);
+  background-size: 6mm 6mm;
+  background-position: center top;
+}
+header {
+  height: 55mm;
+  padding-top: 11mm;
+}
+canvas {
+  position: absolute;
+  width: 82mm;
+  right: 5mm;
+  top: 1.3mm;
+  z-index: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font: 610 32pt/1.12 var(--serif);
+  letter-spacing: -0.063em;
+}
+h1 b {
+  margin-left: 15px;
+  font: 650 18pt/1 var(--serif);
+  letter-spacing: 0.05em;
+}
+em {
+  font:
+    italic 510 28pt/1.16 Cormorant,
+    serif;
+  letter-spacing: -0.028em;
+}
+address {
+  position: absolute;
+  bottom: 4.5mm;
+  display: flex;
+  align-items: center;
+  font:
+    460 9.3pt/1.5 Inter,
+    sans-serif;
+  gap: 14px;
+}
+i {
+  height: 3px;
+  width: 3px;
+  background: #484c47;
+  border-radius: 50%;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 218mm;
+}
+section {
+  border-top: 1px solid var(--line);
+  padding-top: 6.1mm;
+  display: grid;
+  grid-template-columns: 35mm 1fr;
+}
+section:first-child {
+  border-color: var(--ink);
+}
+aside small,
+time,
+footer,
+.doi {
+  font: 400 9.25pt/1.45 var(--mono);
+  color: var(--sub);
+}
+aside small {
+  display: block;
+  font-size: 9pt;
+  margin-bottom: 5px;
+}
+h2 {
+  font: 650 13pt/1.3 var(--serif);
+  letter-spacing: 0.02em;
+}
+aside em {
+  font-size: 13pt;
+  letter-spacing: 0;
+  color: var(--sub);
+}
+.heading,
+.running,
+footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+time {
+  white-space: nowrap;
+  font-family: Inter, "Microsoft YaHei", sans-serif;
+  font-size: 8.35pt;
+}
+h3 {
+  font: 680 12.5pt/1.45 var(--serif);
+  letter-spacing: -0.022em;
+}
+h3 span {
+  font: italic 550 13.5pt Cormorant;
+  margin-left: 5px;
+  color: var(--sub);
+}
+strong {
+  font-weight: 550;
+  font-size: 9.5pt;
+  display: block;
+  margin: 4px 0 6px;
+  color: #3a3e36;
+}
+p,
+.skill {
+  color: #343631;
+}
+p {
+  margin-top: 7px;
+  text-wrap: pretty;
+}
+footer {
+  position: absolute;
+  bottom: 8mm;
+  left: 13.5mm;
+  right: 13.5mm;
+  border-top: 1px solid var(--ink);
+  padding-top: 2.6mm;
+}
+footer span:first-child,
+.running a {
+  font: 625 11.5pt/1 var(--serif);
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+footer span:nth-child(2) {
+  margin-left: auto;
+  margin-right: 4mm;
+}
+.running {
+  height: 21mm;
+  padding-top: 8.5mm;
+}
+.running a {
+  font-size: 16pt;
+}
+.running em {
+  font-size: 17pt;
+}
+.second main {
+  height: 252mm;
+}
+article + article {
+  margin-top: 5.5mm;
+}
+.second h3 {
+  font-size: 11.5pt;
+}
+.second p {
+  margin-top: 4px;
+  font-size: 10pt;
+  line-height: 1.58;
+}
+h3 a[href*="/projects/"]::after {
+  content: " ↗";
+  font: 400 9pt Inter;
+  color: #686c65;
+  vertical-align: 2px;
+}
+.second section {
+  padding-top: 4.5mm;
+}
+.second section:nth-child(2) h3 {
+  text-wrap: balance;
+  font: 560 11pt/1.33 var(--serif);
+}
+.second section:nth-child(2) p {
+  font-size: 8.8pt;
+}
+.doi {
+  margin-top: 3px;
+}
+.skill {
+  display: grid;
+  grid-template-columns: 26mm 1fr;
+  font-size: 9.5pt;
+  line-height: 1.85;
+}
+.skill b {
+  font-weight: 550;
+}
+:lang(en) body {
+  font-size: 10pt;
+  line-height: 1.5;
+}
+html[lang="en"] h2 {
+  font-size: 12pt;
+  letter-spacing: -0.035em;
+}
+html[lang="en"] h3 {
+  font-size: 11.5pt;
+  line-height: 1.33;
+}
+html[lang="en"] article + article {
+  margin-top: 5.4mm;
+}
+html[lang="en"] .skill {
+  grid-template-columns: 29mm 1fr;
+  font-size: 9.1pt;
+}
+html[lang="en"] .second p {
+  font-size: 9.85pt;
+}
+html[lang="en"] section {
+  grid-template-columns: 32mm 1fr;
+}

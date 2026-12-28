@@ -1,7 +1,222 @@
 import { chromium } from "playwright-core";
 import fs from "node:fs";
+import path from "node:path";
+
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const cfg = read("content/profile.json");
+const escape = (x) =>
+  String(x)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const link = (url, text) =>
+  '<a href="' + escape(url) + '">' + escape(text) + "</a>";
+const font = (family, filename, style = "normal") => {
+  const bytes = fs.readFileSync(
+    "node_modules/@fontsource-variable/" +
+      filename.split("-latin")[0] +
+      "/files/" +
+      filename +
+      ".woff2",
+  );
+  return (
+    "@font-face{font-family:" +
+    family +
+    ";font-weight:100 900;font-style:" +
+    style +
+    ";src:url(data:font/woff2;base64," +
+    bytes.toString("base64") +
+    ') format("woff2")}'
+  );
+};
+const css = [
+  font("Lora", "lora-latin-wght-normal"),
+  font("Cormorant", "cormorant-garamond-latin-wght-italic", "italic"),
+  font("Inter", "inter-latin-wght-normal"),
+  fs.readFileSync("scripts/resume.css", "utf8"),
+].join("\n");
+
+// Fixed, print-resolution point cloud. No remote assets or screenshot of the homepage.
+function ribbon() {
+  const c = document.querySelector("canvas");
+  const ctx = c.getContext("2d");
+  let seed = 4289;
+  const random = () =>
+    (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const { cos, sin, PI } = Math;
+  for (let i = 0; i < 42000; i++) {
+    const a = 2 * PI * random(),
+      b = 2 * PI * random(),
+      r = Math.sqrt(-2 * Math.log(1 - random()));
+    const sx = r * cos(b),
+      sy = r * sin(b);
+    const x = 697 + 509 * cos(a) + 57 * sin(2 * a) + sx * (42 + 30 * sin(a));
+    const y =
+      337 -
+      170 * sin(a) -
+      79 * sin(2 * a) +
+      39 * cos(3 * a) +
+      sy * (36 + 29 * cos(2 * a + 0.7)) +
+      sx * 30 * cos(a);
+    ctx.fillStyle = "rgba(16,18,15," + (0.18 + 0.6 * random()) + ")";
+    ctx.fillRect(x, y, 2.8, 2.8);
+  }
+  ctx.fillStyle = "#171814";
+  ctx.fillRect(1196, 366, 20, 20);
+}
+
+function cv(lang, phone) {
+  const zh = lang === "zh";
+  const t = read("locales/" + lang + ".json"),
+    text = read("locales/cv." + lang + ".json"),
+    headings = read("locales/cv.en.json").headings;
+  const home = cfg.url + "/" + lang + "/";
+  const signature = t.folio.signature;
+  const project = (id, title) => link(home + "projects/" + id + "/", title);
+  const contact = [
+    phone && link("tel:" + phone.replace(/\s/g, ""), phone),
+    cfg.email && link("mailto:" + cfg.email, cfg.email),
+    link(home, new URL(cfg.url).host + " ↗"),
+    !phone &&
+      cfg.github &&
+      link(cfg.github, cfg.github.replace("https://", "") + " ↗"),
+  ]
+    .filter(Boolean)
+    .join("<i></i>");
+  const section = (num, body) =>
+    "<section><aside><small>0" +
+    num +
+    "</small><h2>" +
+    escape(text.headings[num - 1]) +
+    "</h2>" +
+    (zh ? "<em>" + headings[num - 1] + "</em>" : "") +
+    "</aside><div>" +
+    body +
+    "</div></section>";
+  const paragraphs = (items) =>
+    items.map((v) => "<p>" + escape(v) + "</p>").join("");
+  const row = (name, date = "", note = "", lines = []) =>
+    '<article><div class="heading"><h3>' +
+    name +
+    "</h3><time>" +
+    escape(date) +
+    "</time></div>" +
+    (note ? "<strong>" + escape(note) + "</strong>" : "") +
+    paragraphs(lines) +
+    "</article>";
+  const entry = (id) => {
+    const source = t.projects.find((p) => p.id === id);
+    const [name, note, ...lines] = text[id];
+    return row(
+      project(id, name),
+      source.date || note,
+      source.date ? note : "",
+      lines,
+    );
+  };
+  const footer = (num) =>
+    "<footer><span>" +
+    link(home, signature) +
+    "</span><span>" +
+    link(home, new URL(cfg.url).host + " ↗") +
+    "</span><span>0" +
+    num +
+    "　/　02</span></footer>";
+  const hero =
+    '<header><canvas width="1400" height="690"></canvas><h1>' +
+    escape(signature) +
+    (zh ? "<b>" + escape(t.name) + "</b>" : "") +
+    "</h1><em>" +
+    escape(text.subtitle) +
+    "</em><address>" +
+    contact +
+    "</address></header>";
+  const study = t.edu
+    .map((e, i) =>
+      row(
+        escape(e.name) + (zh ? " <span>" + escape(e.alias) + "</span>" : ""),
+        e.date,
+        i === 0 ? text.degree : e.degree,
+        [i === 0 ? text.courses : e.state],
+      ),
+    )
+    .join("");
+  const internship = t.work
+    .map((w, i) =>
+      row(
+        i === 0
+          ? project("library", zh ? w.name : "Beijing Shuwei")
+          : escape(w.name),
+        w.date,
+        i === 0 ? text.position : w.position,
+        i === 0 ? text.work : w.tasks,
+      ),
+    )
+    .join("");
+  const page1 =
+    hero +
+    "<main>" +
+    section(1, study) +
+    section(2, internship) +
+    section(3, entry("bess")) +
+    section(4, entry("bradley-iii")) +
+    "</main>" +
+    footer(1);
+  const work = [
+    "converters",
+    "line-follower",
+    "circuits",
+    "band-pass-filter",
+    "net-zero",
+    "stocksense",
+  ]
+    .map(entry)
+    .join("");
+  const papers = cfg.publications
+    .map(
+      (p) =>
+        row(link("https://doi.org/" + p.doi, p.title), p.year, "", [
+          p.authors + " · " + p.journal + " · " + text.paper,
+        ]) +
+        '<div class="doi">' +
+        link("https://doi.org/" + p.doi, "DOI " + p.doi + " ↗") +
+        "</div>",
+    )
+    .join("");
+  const skills = text.skills
+    .map(
+      ([k, v]) =>
+        '<div class="skill"><b>' +
+        escape(k) +
+        "</b><span>" +
+        escape(v) +
+        "</span></div>",
+    )
+    .join("");
+  const page2 =
+    '<div class="running">' +
+    link(home, signature) +
+    "<em>curriculum vitae</em></div><main>" +
+    section(5, work) +
+    (papers ? section(6, papers) : "") +
+    section(7, skills) +
+    "</main>" +
+    footer(2);
+  return (
+    '<!doctype html><html lang="' +
+    (zh ? "zh-CN" : "en") +
+    '"><meta charset="utf-8"><title>' +
+    escape(zh ? t.name + " · Yongcheng Liu" : "Yongcheng Liu") +
+    " | Curriculum Vitae</title><style>" +
+    css +
+    '</style><body><div class="sheet">' +
+    page1 +
+    '</div><div class="sheet second">' +
+    page2 +
+    "</div></body></html>"
+  );
+}
 const browser = await chromium.launch(
   process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH }
@@ -9,90 +224,32 @@ const browser = await chromium.launch(
 );
 try {
   const page = await browser.newPage();
-  const escape = (x) =>
-    String(x)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;");
-  for (const lang of ["zh", "en"]) {
-    const t = read("locales/" + lang + ".json");
-    const fmt = (tag, s) => "<" + tag + ">" + escape(s) + "</" + tag + ">";
-    const h = (s) => fmt("h2", s),
-      p = (s) => fmt("p", s),
-      b = (s) => fmt("b", s);
-    const row = (name, meta) =>
-      "<div>" + b(name) + fmt("small", meta) + "</div>";
-    const body = [
-      "<header>" +
-        fmt("h1", t.name) +
-        fmt("span", lang === "zh" ? read("locales/en.json").name : "") +
-        "</header>",
-      row(t.role, t.place),
-      p(
-        [cfg.email, cfg.phone, cfg.github, cfg.linkedin, cfg.scholar]
-          .filter(Boolean)
-          .join(" · "),
-      ),
-      p(t.bio),
-      h(t.titles.education),
-      ...t.edu.map(
-        (e) => row(e.name, e.date) + p([e.degree, e.state].join("  /  ")),
-      ),
-      h(t.titles.experience),
-      ...t.work.map(
-        (w) =>
-          row(w.name + " · " + w.position + " / " + w.type, w.date) +
-          "<ul>" +
-          w.tasks.map((s) => fmt("li", s)).join("") +
-          "</ul>",
-      ),
-      h(t.titles.projects),
-      ...t.projects
-        .filter((x) => !cfg.publications.some((pub) => pub.project === x.id))
-        .map(
-          (x, i) =>
-            (i === 3
-              ? "<div class='break'>" +
-                b(t.name) +
-                "<small>" +
-                escape(t.titles.projects) +
-                " · 02</small></div>"
-              : "") +
-            row(x.title, x.date || x.status || x.kind) +
-            p(x.summary),
+  await page.emulateMedia({ media: "print" });
+  const local = process.env.CV_PERSONAL_PDF;
+  if (local && path.resolve(local).startsWith(process.cwd()))
+    throw Error("Keep the personal copy outside the repository");
+  for (const lang of local ? ["zh"] : ["zh", "en"]) {
+    const output =
+      local || "public/resume/Liu-Yongcheng-" + lang.toUpperCase() + ".pdf";
+    await page.setContent(cv(lang, local ? process.env.CV_CONTACT : cfg.phone));
+    await page.evaluate(ribbon);
+    await page.evaluate(() => document.fonts.ready);
+    const clearance = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("main"), (el) =>
+        Math.round(
+          el.nextElementSibling.getBoundingClientRect().top -
+            el.lastElementChild.getBoundingClientRect().bottom,
         ),
-      ...(cfg.publications.length
-        ? [
-            h(t.pub),
-            ...cfg.publications.map(
-              (x) =>
-                row(x.title, x.year) +
-                p(
-                  [x.authors, x.journal, x.index, t.pubType]
-                    .filter(Boolean)
-                    .join(" · "),
-                ) +
-                (x.doi
-                  ? "<a href='https://doi.org/" +
-                    escape(x.doi) +
-                    "'>DOI " +
-                    escape(x.doi) +
-                    "</a>"
-                  : ""),
-            ),
-          ]
-        : []),
-      h(t.titles.skills),
-      ...t.skills.map(
-        ([label, ...list]) =>
-          "<section>" + b(label) + fmt("span", list.join(" · ")) + "</section>",
       ),
-    ].join("");
-    await page.setContent(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${escape(t.name)}</title><style>
-@page{size:A4;margin:14mm 0} .break{break-before:page;border-bottom:2px solid #151515;padding-bottom:8px;margin-top:0;font-size:15pt}a{color:#1e55b6;text-decoration:none}*{box-sizing:border-box}body{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;margin:0;padding:0 16mm;width:210mm;color:#181b21;font-size:10.5pt;line-height:1.52}header{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid #171717;padding-bottom:10px}header span{font-size:17pt;color:#475569}h1{margin:0;font-size:26pt;letter-spacing:-1px}h2{font-size:12pt;color:#1e55b6;margin:18px 0 7px;border-bottom:1px solid #ccd3df;padding-bottom:4px}div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font-size:11pt}small{white-space:nowrap;color:#414856;font-size:9pt}p,ul{margin:3px 0;color:#343b46}ul{padding-left:18px}li{margin-bottom:2px}section{display:grid;grid-template-columns:155px 1fr;margin-top:5px}section span{color:#343b46}p:empty{display:none}</style><body>${body}</body></html>`);
-    fs.mkdirSync("public/resume", { recursive: true });
+    );
+    console.log(lang, "space above footers", clearance);
+    if (clearance.some((n) => n < 9))
+      throw Error(
+        "CV content exceeds the printable page. Shorten the corresponding entry.",
+      );
+    fs.mkdirSync(path.dirname(output), { recursive: true });
     await page.pdf({
-      path: "public/resume/Liu-Yongcheng-" + lang.toUpperCase() + ".pdf",
+      path: output,
       preferCSSPageSize: true,
       printBackground: true,
       tagged: true,

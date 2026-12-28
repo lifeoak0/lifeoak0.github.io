@@ -52,6 +52,8 @@ pnpm start
 
 ## 生成或更换简历
 
+简历文案由 `locales/cv.zh.json` 和 `locales/cv.en.json` 管理。学校、公司和项目日期读取对应语言的站点资料。章节与项目顺序见 `scripts/resume.mjs`，排版见 `scripts/resume.css`。更改项目 id 后请同步修改简历的项目键和顺序。
+
 在安装了 Chrome 与中文字体的电脑上运行 `pnpm pdf`，再执行 `pnpm build`。脚本从双语文件和公开联系方式生成两页 A4 简历，覆盖 public/resume 下的默认两份文件。若已有手工定稿版，请直接替换文件并跳过生成。新增经历后需复核分页、字体和联系方式。简历预览位于关于我与联系区，使用浏览器的 PDF 阅读器，部分手机会交给系统阅读器处理。
 
 ## 撰写文章
