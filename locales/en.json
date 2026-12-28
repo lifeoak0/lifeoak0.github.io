@@ -4,12 +4,12 @@
   "first": "Yongcheng",
   "role": "Mechatronics Engineering Student",
   "focus": "Exploring Energy Storage & Power Systems",
-  "bio": "I study Mechatronic Engineering at Lancaster University. My dissertation uses MATLAB and grid frequency data from Great Britain to study battery storage for frequency regulation. I also work on robot simulation, power electronics and system integration.",
+  "bio": "I study Mechatronic Engineering at Lancaster University. For my dissertation, I use GB grid frequency records, MATLAB and Simulink to study how synchronous generators and batteries regulate frequency together. My other work spans robot simulation, power electronics and system integration.",
   "place": "Lancaster, UK · Beijing, China",
   "langs": "Mandarin Chinese, English (IELTS 7.0)",
   "aboutText": [
     "I like comparing what a model predicts with what I can observe. At Lancaster I have designed a mobile robot chassis in SolidWorks, examined a biped’s joint motion in Webots and tested power converters on the bench.",
-    "My dissertation starts with frequency records from Great Britain’s National Energy System Operator (NESO). How much power should a battery deliver when frequency drifts from nominal? How should its controller respond when the remaining energy is limited? These questions bring my interests in control and sustainable energy together."
+    "My dissertation starts with frequency records from Britain’s National Energy System Operator (NESO). I use them to estimate the imbalance between generation and demand. If a battery discharges heavily during one frequency dip, how much support can it provide when the next one arrives?"
   ],
   "career": "Renewables and storage, power systems, energy technology, technical product management, engineering project management and consulting. I am interested in roles in Shanghai and Beijing.",
   "interests": [
@@ -82,27 +82,27 @@
   "projects": [
     {
       "id": "bess",
-      "title": "Battery storage modelling and control for frequency regulation",
-      "kind": "Undergraduate dissertation project",
+      "title": "Data-Driven Modelling and Control of Battery Energy Storage Systems for Dynamic Frequency Response in the GB Power System",
+      "kind": "Individual BEng dissertation",
       "categories": [1, 4],
       "status": "Research in progress",
       "date": "Oct 2026 – present",
       "github": "",
       "demo": "",
       "cover": "",
-      "stack": ["MATLAB", "Simulink", "NESO", "Droop Control", "BESS"],
-      "summary": "Using NESO frequency data to compare conventional and modified droop control under battery power and state-of-charge constraints.",
+      "stack": ["MATLAB", "Simulink", "NESO", "BESS", "Droop Control", "SOC"],
+      "summary": "I use MATLAB to estimate equivalent power disturbances from NESO frequency records. In Simulink, I am modelling how synchronous generators and batteries respond to these disturbances under power and energy constraints.",
       "sections": [
-        "A mismatch between generation and demand moves grid frequency away from nominal. Batteries can adjust active power quickly, within power and energy limits.",
-        "How does the choice of controller affect the frequency nadir and battery energy use?",
-        "Assess the effect of battery support on grid frequency stability.",
-        "I use MATLAB to clean and visualise grid frequency records and build a battery model with state-of-charge and charge/discharge power limits.",
-        "The modelling approach feeds frequency deviation to the controller and includes battery output in the grid power balance.",
-        "I compare frequency response, tracking error and robustness across droop control strategies in dynamic simulations.",
-        "",
-        "",
-        "",
-        ""
+        "NESO publishes GB frequency measurements at one-second intervals. To compare controllers, I need the disturbance to stay the same while frequency responds to each controller. I estimate an equivalent power imbalance using assumptions about inertia, load damping and generator response. Frequency alone cannot uniquely identify the original changes in generation and demand.",
+        "I am building a dynamic grid model with conventional synchronous generators (SGs) in Simulink. When frequency falls, primary droop control increases generator output to arrest the fall. Secondary control integrates the frequency error. Its integral gain influences how quickly frequency returns to 50 Hz.",
+        "The battery energy storage system (BESS) controller requests power in response to frequency deviations. A ramp-rate limit constrains how quickly output can change, and saturation caps charging and discharging power. The state-of-charge (SOC) model tracks delivered power over time and restricts operation near the energy limits.",
+        "I plan to replay the estimated disturbances in a baseline model without battery support and compare the simulated frequency with the measured trace. Drawing on the response requirements of EFR, DC, DM and DR, I will then compare fixed droop and SOC-adaptive control under identical disturbances, tracking frequency nadir, recovery time and battery energy throughput."
+      ],
+      "sectionTitles": [
+        "From measured frequency to power imbalance",
+        "Primary and secondary frequency control",
+        "Battery response and SOC management",
+        "Planned closed-loop simulations"
       ]
     },
     {
@@ -404,17 +404,17 @@
   "research": [
     {
       "id": "frequency-control",
-      "title": "Battery control strategies for dynamic frequency response",
+      "title": "Battery control and state-of-charge management for GB frequency response",
       "status": "Research in progress",
-      "summary": "When demand rises suddenly, grid frequency falls. Battery controllers must balance rapid power support against the energy available in the battery.",
+      "summary": "When two frequency dips occur in quick succession, how much battery energy should be held back for the second event? I am studying this trade-off across GB frequency response services.",
       "sections": [
-        "How do control strategies affect the depth and duration of a frequency dip?",
-        "Compare dynamic response strategies and their effects on frequency stability.",
-        "The study couples grid frequency dynamics with battery storage. One model relates power imbalance to frequency change, while the other tracks battery output and available energy.",
-        "I compare frequency response, tracking error and robustness across droop control strategies in dynamic simulations.",
-        "I use MATLAB to clean and visualise grid frequency records and build a battery model with state-of-charge and charge/discharge power limits.",
-        "The comparison covers frequency response, tracking error and robustness to changes in operating conditions.",
-        "The undergraduate project is ongoing. No experimental results are available for publication."
+        "For a battery of fixed power and energy capacity, how do initial state of charge (SOC), ramp limits and power saturation affect frequency support?",
+        "Compare synchronous generation alone with generation supported by battery storage under identical disturbances, then assess how much energy each controller leaves available for the next event.",
+        "The grid model relates power imbalance to frequency through inertia, load damping, generator droop and secondary integral control. The battery model integrates delivered power over time to track stored energy and divides by rated capacity to obtain SOC. Actual battery power feeds back into the grid power balance.",
+        "I use fixed droop as a reference when studying the response requirements of the services below. I plan to test piecewise droop with SOC-dependent gain and charge recovery to assess whether the battery can sustain support through successive events.",
+        "I plan to compare a system without battery support against two battery controllers using fixed droop and SOC-adaptive control. I will vary inertia, disturbance size and initial SOC across routine fluctuations, sudden power deficits and consecutive events. NESO’s one-second records alone cannot validate sub-second response.",
+        "Grid metrics include frequency nadir (Hz), rate of change of frequency (RoCoF, Hz/s) and recovery time (s). Battery metrics include power tracking error (MW), SOC deviation (percentage points) and energy throughput (MWh).",
+        "I am estimating power disturbances and building the generator, grid and battery models. Comparative simulations and controller evaluation are planned. No experimental results are available yet."
       ]
     }
   ],
@@ -601,5 +601,38 @@
     "savings": "Food value",
     "note": "Projections assume 2 kg of weekly waste over 52 weeks."
   },
-  "responseNote": "Ideal third-order Butterworth response, normalised to its peak."
+  "responseNote": "Ideal third-order Butterworth response, normalised to its peak.",
+  "thesis": {
+    "toResearch": "Explore services and experiment design",
+    "toProject": "Explore the dissertation model",
+    "caption": "These curves come from the simplified teaching model on this site. They illustrate frequency, power and SOC. The dissertation simulations are still in preparation.",
+    "references": "Data and service specifications",
+    "sources": [
+      "NESO system frequency data",
+      "DC, DM and DR specifications",
+      "Historical EFR report (PDF)"
+    ],
+    "services": [
+      [
+        "EFR",
+        "Enhanced Frequency Response",
+        "An earlier GB fast response service, included as a historical reference."
+      ],
+      [
+        "DC",
+        "Dynamic Containment",
+        "Arrests frequency excursions after a fault such as the loss of a large generator."
+      ],
+      [
+        "DM",
+        "Dynamic Moderation",
+        "Delivers fast pre-fault support during periods of volatile frequency."
+      ],
+      [
+        "DR",
+        "Dynamic Regulation",
+        "Manages smaller, routine frequency deviations before a fault."
+      ]
+    ]
+  }
 }

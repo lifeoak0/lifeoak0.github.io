@@ -581,6 +581,8 @@ export function Home(props: Props) {
 export function Detail({ lang, t, section, id, post, posts, curves }: Props) {
   const p = t.projects.find((p) => section === "projects" && p.id === id);
   const item = p || t.research.find((r) => r.id === id);
+  const headings = p ? (p.sectionTitles ?? t.sections) : t.researchSections;
+  const thesis = id === "bess" || id === "frequency-control";
   const related = posts.filter(
     (x) =>
       post &&
@@ -589,7 +591,7 @@ export function Detail({ lang, t, section, id, post, posts, curves }: Props) {
         x.tags.some((y) => post.tags.includes(y))),
   );
   return (
-    <article className="detail" data-nav={section}>
+    <article className={thesis ? "detail thesis" : "detail"} data-nav={section}>
       <a className="inline" href={"/" + lang + "/#" + section}>
         {t.titles[section as keyof Copy["titles"]]}
       </a>
@@ -633,6 +635,18 @@ export function Detail({ lang, t, section, id, post, posts, curves }: Props) {
               {p?.kind} {p?.date} {item.status && <span>{item.status}</span>}
             </div>
             <p className="lead">{item.summary}</p>
+            {thesis && (
+              <a
+                className="inline thesisLink"
+                href={
+                  p
+                    ? pathFor(lang, "research", "frequency-control")
+                    : pathFor(lang, "projects", "bess")
+                }
+              >
+                {p ? t.thesis.toResearch : t.thesis.toProject} →
+              </a>
+            )}
             {p && <Highlights project={p} />}
             {p && (
               <>
@@ -643,14 +657,30 @@ export function Detail({ lang, t, section, id, post, posts, curves }: Props) {
                 <Cover {...{ p, t, curves }} />
               </>
             )}
+            {id === "bess" && (
+              <small className="diagramNote">{t.thesis.caption}</small>
+            )}
             {id === "band-pass-filter" && (
               <small className="diagramNote">{t.responseNote}</small>
             )}
             {item.sections.map((s, i) =>
               s ? (
                 <div key={i}>
-                  <h2>{(p ? t.sections : t.researchSections)[i]}</h2>
+                  <h2>{headings[i]}</h2>
                   <p>{s}</p>
+                  {id === "frequency-control" && i === 3 && (
+                    <dl className="services">
+                      {t.thesis.services.map(([code, name, description]) => (
+                        <div key={code}>
+                          <dt>
+                            <strong>{code}</strong>
+                            {name}
+                          </dt>
+                          <dd>{description}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
                   {p && i === 6 && <Findings t={t} id={p.id} />}
                 </div>
               ) : null,
@@ -666,7 +696,29 @@ export function Detail({ lang, t, section, id, post, posts, curves }: Props) {
                 />
               </aside>
             )}
-            {(id === "bess" || id === "frequency-control") && (
+            {id === "frequency-control" && (
+              <div>
+                <h2>{t.thesis.references}</h2>
+                <div className="row">
+                  {[
+                    "https://www.neso.energy/data-portal/system-frequency-data",
+                    "https://www.neso.energy/industry-information/balancing-services/frequency-response-services/dynamic-services-dcdmdr",
+                    "https://www.neso.energy/document/266016/download#page=21",
+                  ].map((href, i) => (
+                    <a
+                      key={href}
+                      className="inline"
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {t.thesis.sources[i]} ↗
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            {thesis && (
               <aside>
                 <div className="blocks">
                   {t.lab.grid} <span>→ Δf →</span> {t.lab.control}{" "}

@@ -945,6 +945,49 @@ footer {
   letter-spacing: -0.05em;
   margin: 24px 0;
 }
+.detail.thesis h1 {
+  font-size: clamp(1.8rem, 3.6vw, 3.15rem);
+  letter-spacing: -0.035em;
+  overflow-wrap: normal;
+}
+:lang(zh) .detail.thesis h1 {
+  letter-spacing: -0.015em;
+}
+.thesis .thesisLink {
+  margin: -8px 0 12px;
+}
+.services {
+  margin: 24px 0;
+}
+.services > div {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 16px;
+}
+.services dt {
+  font-weight: 550;
+}
+.services strong {
+  display: block;
+  color: var(--blue);
+  font: 1rem/1.65 Jet, monospace;
+}
+.services dd {
+  margin: 0;
+  color: var(--copy);
+}
+@media (max-width: 700px) {
+  .services > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .services strong {
+    display: inline-block;
+    min-width: 3em;
+  }
+}
 .detail h2 {
   font-size: 1.6rem;
   margin: 48px 0 12px;

@@ -132,6 +132,27 @@ try {
     await shot("projects" + lang);
     await click(".project .inline");
     await page.waitForURL("**/projects/bess/");
+    const thesisTitle = await get("h1").textContent();
+    assert.match(await get(".detail").innerText(), /NESO/);
+    assert.match(
+      await get(".diagramNote").innerText(),
+      /教学模型|teaching model/,
+    );
+    await click(".thesisLink");
+    await page.waitForURL("**/research/frequency-control/");
+    assert.deepEqual(await get(".services strong").allTextContents(), [
+      "EFR",
+      "DC",
+      "DM",
+      "DR",
+    ]);
+    assert.equal(
+      await get('.detail a[href^="https://www.neso.energy/"]').count(),
+      3,
+    );
+    await click(".thesisLink");
+    await page.waitForURL("**/projects/bess/");
+    assert.equal(await get("h1").textContent(), thesisTitle);
     await click(".language");
     await page.waitForURL(
       "**/" + (lang === "zh" ? "en" : "zh") + "/projects/bess/",
