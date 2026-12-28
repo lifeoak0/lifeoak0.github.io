@@ -1,0 +1,63 @@
+{
+  "url": "https://lifeoak0.github.io",
+  "email": "liuyongcheng222@gmail.com",
+  "github": "https://github.com/lifeoak0",
+  "linkedin": "",
+  "scholar": "",
+  "portrait": "",
+  "hero": "surface",
+  "resume": {
+    "zh": "/resume/Liu-Yongcheng-ZH.pdf",
+    "en": "/resume/Liu-Yongcheng-EN.pdf"
+  },
+  "skillLinks": {
+    "Python": ["bradley-iii"],
+    "MATLAB": ["bess", "converters", "bradley-iii", "stocksense"],
+    "Simulink": ["bess", "converters"],
+    "SolidWorks": ["bradley-iii", "line-follower"],
+    "Webots": ["bradley-iii"],
+    "LTspice": ["circuits", "band-pass-filter", "converters"],
+    "Control Systems": ["bess", "converters", "line-follower", "bradley-iii"],
+    "Power Systems": ["bess", "circuits"],
+    "Renewable Energy": ["net-zero", "converters"],
+    "Battery Energy Storage": ["bess", "net-zero"],
+    "Mathematical Modelling": ["bess", "circuits"],
+    "Engineering Mechanics": ["bradley-iii"],
+    "Data Analysis": [
+      "bess",
+      "bradley-iii",
+      "converters",
+      "stocksense",
+      "circuits",
+      "band-pass-filter"
+    ],
+    "Numerical Simulation": [
+      "bess",
+      "bradley-iii",
+      "circuits",
+      "band-pass-filter"
+    ],
+    "Literature Review": ["remote-sensing", "net-zero"],
+    "Technical Writing": [
+      "remote-sensing",
+      "bradley-iii",
+      "net-zero",
+      "stocksense"
+    ],
+    "Research Methodology": ["remote-sensing", "bess"]
+  },
+  "publications": [
+    {
+      "title": "Application of remote sensing technology in smart city construction and planning",
+      "authors": "Yongcheng Liu",
+      "journal": "Journal of Physics: Conference Series 2608 (1), 012052",
+      "year": "2023",
+      "doi": "10.1088/1742-6596/2608/1/012052",
+      "project": "remote-sensing",
+      "index": "EI",
+      "bibtex": "@article{Liu2023RemoteSensing,\n  author = {Liu, Yongcheng},\n  title = {Application of remote sensing technology in smart city construction and planning},\n  journal = {Journal of Physics: Conference Series},\n  year = {2023},\n  volume = {2608},\n  number = {1},\n  pages = {012052},\n  publisher = {IOP Publishing},\n  doi = {10.1088/1742-6596/2608/1/012052}\n}"
+    }
+  ],
+  "resources": [[], [], [], []],
+  "phone": ""
+}

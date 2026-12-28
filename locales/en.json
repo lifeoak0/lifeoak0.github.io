@@ -1,0 +1,605 @@
+{
+  "name": "Liu Yongcheng",
+  "hi": "Hi, I’m",
+  "first": "Yongcheng",
+  "role": "Mechatronics Engineering Student",
+  "focus": "Exploring Energy Storage & Power Systems",
+  "bio": "I study Mechatronic Engineering at Lancaster University. My dissertation uses MATLAB and grid frequency data from Great Britain to study battery storage for frequency regulation. I also work on robot simulation, power electronics and system integration.",
+  "place": "Lancaster, UK · Beijing, China",
+  "langs": "Mandarin Chinese, English (IELTS 7.0)",
+  "aboutText": [
+    "I like comparing what a model predicts with what I can observe. At Lancaster I have designed a mobile robot chassis in SolidWorks, examined a biped’s joint motion in Webots and tested power converters on the bench.",
+    "My dissertation starts with frequency records from Great Britain’s National Energy System Operator (NESO). How much power should a battery deliver when frequency drifts from nominal? How should its controller respond when the remaining energy is limited? These questions bring my interests in control and sustainable energy together."
+  ],
+  "career": "Renewables and storage, power systems, energy technology, technical product management, engineering project management and consulting. I am interested in roles in Shanghai and Beijing.",
+  "interests": [
+    "Battery energy storage systems (BESS)",
+    "Power system dynamics",
+    "Renewable energy sources (RES)",
+    "Grid frequency regulation",
+    "Automatic control theory",
+    "Energy management",
+    "Mathematical modelling and simulation"
+  ],
+  "edu": [
+    {
+      "name": "Lancaster University",
+      "alias": "兰卡斯特大学",
+      "degree": "BEng (Hons) Mechatronic Engineering",
+      "subject": "Mechatronic Engineering",
+      "city": "Lancaster, United Kingdom",
+      "date": "Oct 2024 – Jul 2027 (expected)",
+      "state": "Undergraduate in progress",
+      "classes": [
+        "Robotics and Control",
+        "Power Engineering",
+        "Engineering Mechanics",
+        "Analogue and Digital Electronics",
+        "Individual Engineering Project",
+        "Power Electronics",
+        "Mechatronic Systems and Automation"
+      ],
+      "related": ["bess", "bradley-iii"],
+      "logo": ""
+    },
+    {
+      "name": "City University of Hong Kong",
+      "alias": "香港城市大学",
+      "degree": "MSc Energy and Environment",
+      "subject": "Energy and Environment",
+      "city": "Hong Kong SAR, China",
+      "date": "Expected 2027 – 2028",
+      "state": "Conditional offer received, not yet enrolled",
+      "classes": [],
+      "related": [],
+      "logo": ""
+    }
+  ],
+  "work": [
+    {
+      "name": "北京数维互动科技有限公司 (Beijing Shuwei)",
+      "position": "Implementation Engineer",
+      "type": "Internship",
+      "date": "Jun – Aug 2026",
+      "city": "Beijing, China",
+      "logo": "",
+      "result": "",
+      "related": ["library"],
+      "tasks": [
+        "Helped deploy, test and carry out acceptance checks for the visual inventory system at Beijing City Library.",
+        "Adjusted shelf camera angles and coverage, and assisted with QR code and RFID recognition tests.",
+        "Checked network links and data transfer between cameras, edge devices and the back end, and helped troubleshoot faults."
+      ],
+      "stack": [
+        "RFID",
+        "Networking",
+        "Edge Computing",
+        "Hardware Deployment",
+        "System Integration"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "bess",
+      "title": "Battery storage modelling and control for frequency regulation",
+      "kind": "Undergraduate dissertation project",
+      "categories": [1, 4],
+      "status": "Research in progress",
+      "date": "Oct 2026 – present",
+      "github": "",
+      "demo": "",
+      "cover": "",
+      "stack": ["MATLAB", "Simulink", "NESO", "Droop Control", "BESS"],
+      "summary": "Using NESO frequency data to compare conventional and modified droop control under battery power and state-of-charge constraints.",
+      "sections": [
+        "A mismatch between generation and demand moves grid frequency away from nominal. Batteries can adjust active power quickly, within power and energy limits.",
+        "How does the choice of controller affect the frequency nadir and battery energy use?",
+        "Assess the effect of battery support on grid frequency stability.",
+        "I use MATLAB to clean and visualise grid frequency records and build a battery model with state-of-charge and charge/discharge power limits.",
+        "The modelling approach feeds frequency deviation to the controller and includes battery output in the grid power balance.",
+        "I compare frequency response, tracking error and robustness across droop control strategies in dynamic simulations.",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "bradley-iii",
+      "title": "Bradley III biped modelling and squat simulation",
+      "kind": "ENGR6005 · Robotics team project",
+      "date": "",
+      "categories": [2, 3, 4],
+      "stack": ["Webots", "SolidWorks", "Python", "MATLAB", "Blender"],
+      "summary": "I reconstructed the biped, programmed its controller and rendered the model. In a 26-second Webots trial it descended 169.75 mm with both feet in contact and returned to within 1 mm of its standing height.",
+      "sections": [
+        "",
+        "The target descent was 170 mm. Could the biped keep both feet planted and return to standing within its joint speed and torque limits?",
+        "",
+        "I reconstructed 13 rigid bodies and 12 actuated joints from SolidWorks geometry, separating the visual meshes from the collision shapes. I programmed the Python controller with AI coding assistance and rendered the model in Blender.",
+        "",
+        "I used inverse kinematics to find the endpoint poses and quintic interpolation to generate smooth joint commands. The controller checked the standing posture before descent, hold and recovery. I analysed 3,250 simulation samples in MATLAB.",
+        "The descent was 0.25 mm short of the target. Both feet stayed in contact during descent and recovery. Peak knee torque reached 1.454 N·m, or 72.7% of the configured limit. These results come from one level-ground simulation with estimated mass properties.",
+        "",
+        "",
+        "The next step is to measure link masses and centres of mass, then compare simulated knee motion with a supervised hardware trial."
+      ],
+      "status": "",
+      "cover": "/images/bradley.png",
+      "github": "",
+      "demo": "",
+      "highlights": [
+        {
+          "label": "Simulated descent",
+          "value": "169.75 mm"
+        },
+        {
+          "label": "Peak base tilt",
+          "value": "0.203°"
+        },
+        {
+          "label": "Peak foot drift",
+          "value": "0.070 mm"
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "title": "Beijing City Library inventory system",
+      "kind": "Industry engineering project",
+      "categories": [2],
+      "status": "",
+      "date": "Jun – Aug 2026",
+      "github": "",
+      "demo": "",
+      "cover": "",
+      "stack": ["RFID", "Networking", "Edge Computing", "System Integration"],
+      "summary": "Assisted with the deployment and commissioning of a library inventory system using cameras, RFID and edge devices.",
+      "sections": [
+        "Library inventory work connects identifiers captured on site with records in the library information system.",
+        "",
+        "Support hardware deployment, read tests and integration.",
+        "Adjusted shelf camera angles and coverage, and assisted with QR code and RFID recognition tests.",
+        "On-site cameras, RFID readers, edge devices and the library information system.",
+        "Checked network links and data transfer between cameras, edge devices and the back end, and helped troubleshoot faults.",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "converters",
+      "title": "Power converters and DC motor control",
+      "kind": "ENGR279 · Simulation and bench tests",
+      "date": "Jan – Apr 2026",
+      "categories": [2, 4],
+      "stack": ["MATLAB", "Simulink", "LTspice", "PWM", "PI Control"],
+      "summary": "I simulated a photovoltaic supply in Simulink and traced power losses across ten bench tests of a boost converter. Peak efficiency at the load was 71.8% including the series diodes.",
+      "sections": [
+        "",
+        "Near its maximum power point, the PV array supplied about 92 V while the load needed about 47 V. How could I match the two? In a separate boost experiment, how much input power actually reached the load?",
+        "",
+        "I identified the operating point from the PV current–voltage curve, selected a buck converter and adjusted the PWM duty cycle in Simulink. A duty ratio of 0.517 produced 47.24 V at the load, close to the design target.",
+        "",
+        "I tested a boost converter with a 5 V supply and a 270 Ω load, calculating efficiency at two points in the circuit. In the motor lab I measured a 2.1 Ω armature resistance, used the torque–speed curve to estimate a loaded operating point and proposed a speed feedback loop.",
+        "At 2.20 W input, the boost stage delivered about 1.69 W and the load received about 1.58 W. The 5.2 percentage point gap in efficiency showed the effect of the voltage drop across the series diodes.",
+        "",
+        "For an electric vehicle design exercise, I checked motor selection, gearing and pack voltage together. With a 4:1 reduction at the design speed of 140 km/h, the calculated motor speed was about 4,952 rpm, close to the 5,000 rpm rating.",
+        ""
+      ],
+      "status": "",
+      "cover": "/images/converters.svg",
+      "github": "",
+      "demo": "",
+      "highlights": [
+        {
+          "label": "Simulated PV output",
+          "value": "47.24 V"
+        },
+        {
+          "label": "Peak boost efficiency",
+          "value": "77.0%"
+        },
+        {
+          "label": "Peak end-to-end efficiency",
+          "value": "71.8%"
+        }
+      ]
+    },
+    {
+      "id": "line-follower",
+      "title": "Arduino Nano ESP32 line-following robot",
+      "kind": "Mechanical design and control",
+      "date": "Dec 2025 – Mar 2026",
+      "categories": [2, 3],
+      "stack": ["SolidWorks", "ESP32", "L298N", "HC-SR04"],
+      "summary": "Designed a two-level chassis and battery compartment and integrated sensing and motor control for line following, obstacle avoidance and stopping.",
+      "sections": [
+        "",
+        "",
+        "",
+        "I laid out chassis components and wiring in SolidWorks and helped develop differential-drive logic and troubleshoot the assembled robot.",
+        "The Arduino Nano ESP32 processes light sensor readings and HC-SR04 distance measurements and controls the motors via an L298N driver.",
+        "Differential wheel speeds correct the path. Integration tests covered line tracking, deceleration and stopping.",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "status": "",
+      "cover": "/images/line-follower.svg",
+      "github": "",
+      "demo": ""
+    },
+    {
+      "id": "circuits",
+      "title": "RLC transients and three-phase load imbalance",
+      "kind": "ENGR275 · Circuit simulation",
+      "date": "Jan 2026",
+      "categories": [2, 4],
+      "stack": ["LTspice", "AC Sweep", "Bode", "RLC"],
+      "summary": "I varied circuit parameters in LTspice to study RLC ringing. In a three-phase model, changing only the phase C load revealed how unequal currents displace the load neutral.",
+      "sections": [
+        "",
+        "Why did different resistances give nearly the same final capacitor voltage but very different transients? In a three-phase circuit, how would one changed load affect the other phases?",
+        "",
+        "I built a series RLC circuit and a star-connected three-phase system in LTspice. I checked hand calculations of resonance and phasor relationships against step responses, AC sweeps and steady-state waveforms.",
+        "",
+        "Raising resistance from 47 Ω to 470 Ω made the ringing decay faster. Changing inductance or capacitance mainly shifted the oscillation frequency. Varying one component at a time isolated the effect of damping.",
+        "Under balanced loading, a 100 V phase voltage gave about 173.2 V line to line. Currents were separated by 120°. With a 10 Ω, 30 mH load on phase C, its current rose and the phase spacing shifted. An AC voltage appeared between the source and load neutrals, revealing the neutral displacement.",
+        "",
+        "",
+        ""
+      ],
+      "status": "",
+      "cover": "/images/circuits.svg",
+      "github": "",
+      "demo": "",
+      "highlights": [
+        {
+          "label": "Supply frequency",
+          "value": "50 Hz"
+        },
+        {
+          "label": "Balanced line current",
+          "value": "3.11 A RMS"
+        },
+        {
+          "label": "Time between phases",
+          "value": "6.67 ms"
+        }
+      ]
+    },
+    {
+      "id": "band-pass-filter",
+      "categories": [2, 4],
+      "date": "Nov 2025",
+      "status": "",
+      "cover": "/images/band-pass-filter.svg",
+      "github": "",
+      "demo": "",
+      "title": "Designing a 1.2 GHz band-pass filter",
+      "kind": "ENGR275 · Analogue electronics",
+      "summary": "I designed a third-order Butterworth band-pass filter. With about 6 dB of passband loss, I measured the half-power points relative to the peak and verified a bandwidth of about 90 MHz in LTspice.",
+      "stack": ["LTspice", "Butterworth", "LC", "Bode"],
+      "sections": [
+        "",
+        "With a passband peak below 0 dB, how should the bandwidth be read from a Bode plot to check the design?",
+        "",
+        "I compared first- and third-order RC and RL responses, then transformed a third-order Butterworth low-pass prototype into an LC band-pass network. I calculated the component values and ran an AC sweep with 50 Ω source and load terminations.",
+        "",
+        "I located the passband maximum and read the two frequencies 3 dB below it. Their difference gives the bandwidth. Referencing both crossings to the peak lets me assess selectivity independently of the overall attenuation.",
+        "The simulated response peaked near 1.2 GHz with a 3 dB bandwidth of about 90 MHz, meeting the design target. I also examined how loading between stages affected cutoff frequency and passband amplitude.",
+        "",
+        "",
+        ""
+      ],
+      "highlights": [
+        {
+          "label": "Simulated centre",
+          "value": "≈ 1.2 GHz"
+        },
+        {
+          "label": "Relative 3 dB bandwidth",
+          "value": "≈ 90 MHz"
+        },
+        {
+          "label": "Port impedance",
+          "value": "50 Ω"
+        }
+      ]
+    },
+    {
+      "id": "net-zero",
+      "title": "Net-zero options for Lancaster and Morecambe Bay",
+      "kind": "ENGR102 · Team capstone",
+      "date": "Mar – May 2025",
+      "categories": [1, 4],
+      "stack": ["Tidal Stream", "Offshore Wind", "Flow Batteries"],
+      "summary": "I assessed tidal stream energy and wrote the team’s conclusion. Our comparison of generation and storage options led to a proposal pairing offshore wind with vanadium flow batteries.",
+      "sections": [
+        "",
+        "Tides are predictable, but the equipment operates in seawater. Do predictable generation windows outweigh the costs of bidirectional operation, underwater servicing and corrosion protection?",
+        "",
+        "I evaluated tidal stream operation on flood and ebb tides, corrosion protection and subsea maintenance. I compared blade materials by mass, stiffness, cost and emissions and wrote the report’s conclusion.",
+        "",
+        "Our team compared generation technologies on performance, cost, scalability, ease of implementation, environmental impact and reliability. We also assessed lithium-ion and flow batteries for surplus generation.",
+        "Predictability favoured tidal energy, while subsea installation and servicing complicated deployment. Given the local wind resource and potential to scale, the team recommended offshore wind with vanadium flow batteries to store excess power during low demand.",
+        "",
+        "",
+        ""
+      ],
+      "status": "",
+      "cover": "/images/net-zero.svg",
+      "github": "",
+      "demo": ""
+    },
+    {
+      "id": "stocksense",
+      "title": "StockSense kitchen inventory",
+      "kind": "ENGR6003 · Team business plan",
+      "categories": [2, 4],
+      "status": "",
+      "date": "",
+      "github": "",
+      "demo": "",
+      "cover": "",
+      "stack": ["MATLAB", "BLE", "WRAP", "RACI"],
+      "summary": "Shared shopping can lead to duplicate purchases and spoiled food. I modelled three waste-reduction scenarios to assess what a weight-based inventory system could save a household.",
+      "sections": [
+        "",
+        "When several people shop for one kitchen, who knows what is left in the cupboards? Would fewer duplicate purchases save enough to justify the equipment?",
+        "",
+        "I led the environmental and economic impact assessment and contributed to market research, the business plan and the project management report. I used MATLAB to compare historical WRAP food waste data per person with the 2030 target.",
+        "Our team proposed weight sensors under shelves and jars. Readings would reach a mobile app over Bluetooth Low Energy. Users could set a threshold for each item so that low stock would update a shared shopping list.",
+        "",
+        "At a baseline of 2 kg of edible food wasted per household per week, a 10% reduction would avoid 10.4 kg of waste a year, worth an estimated £38. The scenarios gave the team a way to compare the product price with potential household savings.",
+        "The estimates depend on continued use. I considered how unreliable readings, difficult cleaning and the cost of replacing a failed sensor could erode the benefit.",
+        "",
+        ""
+      ],
+      "highlights": [
+        {
+          "label": "Weekly waste baseline",
+          "value": "2 kg"
+        },
+        {
+          "label": "Assumed reductions",
+          "value": "5 / 10 / 20%"
+        },
+        {
+          "label": "Estimated annual savings",
+          "value": "£19–£76"
+        }
+      ]
+    },
+    {
+      "id": "remote-sensing",
+      "title": "Application of remote sensing technology in smart city construction and planning",
+      "kind": "Conference review paper · First author",
+      "date": "Sep – Nov 2023",
+      "categories": [1],
+      "stack": ["Remote Sensing", "GIS", "Smart Cities"],
+      "summary": "Published a first-author review of remote sensing for urban environmental monitoring, traffic management, green-space assessment and disaster warning.",
+      "sections": [
+        "",
+        "What information can optical, radar and other remote sensing data provide for different planning tasks, and where do their limits lie?",
+        "",
+        "I organised the literature by urban application, compared data acquisition methods and their limitations, and wrote the review.",
+        "",
+        "",
+        "The review appeared in Journal of Physics: Conference Series, volume 2608, issue 1, article 012052.",
+        "",
+        "",
+        ""
+      ],
+      "status": "Published",
+      "cover": "/images/remote-sensing.svg",
+      "github": "",
+      "demo": ""
+    }
+  ],
+  "research": [
+    {
+      "id": "frequency-control",
+      "title": "Battery control strategies for dynamic frequency response",
+      "status": "Research in progress",
+      "summary": "When demand rises suddenly, grid frequency falls. Battery controllers must balance rapid power support against the energy available in the battery.",
+      "sections": [
+        "How do control strategies affect the depth and duration of a frequency dip?",
+        "Compare dynamic response strategies and their effects on frequency stability.",
+        "The study couples grid frequency dynamics with battery storage. One model relates power imbalance to frequency change, while the other tracks battery output and available energy.",
+        "I compare frequency response, tracking error and robustness across droop control strategies in dynamic simulations.",
+        "I use MATLAB to clean and visualise grid frequency records and build a battery model with state-of-charge and charge/discharge power limits.",
+        "The comparison covers frequency response, tracking error and robustness to changes in operating conditions.",
+        "The undergraduate project is ongoing. No experimental results are available for publication."
+      ]
+    }
+  ],
+  "skills": [
+    ["Programming", "Python", "MATLAB", "C/C++", "Verilog / VHDL basics"],
+    [
+      "Engineering software",
+      "Simulink",
+      "SolidWorks",
+      "Webots",
+      "LTspice",
+      "Multisim",
+      "Excel"
+    ],
+    [
+      "Engineering",
+      "Control Systems",
+      "Power Systems",
+      "Renewable Energy",
+      "Battery Energy Storage",
+      "Mathematical Modelling",
+      "Engineering Mechanics"
+    ],
+    [
+      "Data & research",
+      "Data Analysis",
+      "Numerical Simulation",
+      "Literature Review",
+      "Technical Writing",
+      "Research Methodology",
+      "NumPy",
+      "pandas",
+      "Matplotlib"
+    ],
+    ["Languages", "Mandarin Chinese", "English (IELTS 7.0)"]
+  ],
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "research": "Research",
+    "contact": "Contact"
+  },
+  "titles": {
+    "about": "About me",
+    "education": "Education",
+    "experience": "Experience",
+    "projects": "Featured projects",
+    "research": "Research",
+    "skills": "Skills",
+    "blog": "Writing",
+    "lab": "Interactive Energy Lab",
+    "contact": "Let’s Connect."
+  },
+  "seo": "Mechatronic Engineering Portfolio",
+  "view": "View projects",
+  "cv": "Download CV",
+  "brief": "Download CV",
+  "preview": "Preview CV",
+  "menu": "Navigation",
+  "back": "Back to top",
+  "home": "Home",
+  "skip": "Skip to content",
+  "dark": "Dark",
+  "light": "Light",
+  "system": "System",
+  "theme": "Theme",
+  "scroll": "Scroll down",
+  "surface": "Parametric surface. Drag or use arrow keys to rotate",
+  "pause": "Pause",
+  "play": "Play",
+  "reset": "Reset",
+  "careerLabel": "Career interests",
+  "languages": "Languages",
+  "course": "Selected modules",
+  "details": "View details",
+  "source": "Source",
+  "demo": "Live demo",
+  "filters": [
+    "All projects",
+    "Research",
+    "Engineering",
+    "Software",
+    "Data analysis",
+    "Personal"
+  ],
+  "none": "No matches",
+  "sections": [
+    "Background",
+    "The problem",
+    "Objectives",
+    "My contribution",
+    "Architecture",
+    "Approach",
+    "Key findings",
+    "Challenges",
+    "Engineering application",
+    "Next steps"
+  ],
+  "researchSections": [
+    "Research question",
+    "Objectives",
+    "Mathematical model",
+    "Control strategies",
+    "Experiment design",
+    "Evaluation metrics",
+    "Progress"
+  ],
+  "interestsLabel": "Research interests",
+  "current": "Current research",
+  "pub": "Publications",
+  "resources": ["Conferences", "Posters", "Datasets", "Research code"],
+  "copy": "Copy",
+  "copied": "Copied",
+  "failed": "Please copy manually",
+  "connect": "I welcome conversations about energy technology, engineering research, technical products and career opportunities.",
+  "related": "Related projects",
+  "toc": "Contents",
+  "minutes": "min read",
+  "search": "Search articles",
+  "relatedPosts": "Related articles",
+  "categories": [
+    "All",
+    "Engineering",
+    "Energy & storage",
+    "MATLAB & Simulink",
+    "Research",
+    "AI",
+    "Studying abroad",
+    "Reflections"
+  ],
+  "lab": {
+    "info": "Simplified teaching model for exploring frequency response. These are not validated research findings.",
+    "open": "Open lab",
+    "labels": [
+      "Inertia H",
+      "Load step ΔP",
+      "Battery power",
+      "Battery capacity",
+      "Initial SOC",
+      "Controller gain"
+    ],
+    "metrics": [
+      "Grid frequency",
+      "BESS power",
+      "State of charge",
+      "RoCoF",
+      "Frequency nadir"
+    ],
+    "start": "Run simulation",
+    "resume": "Resume",
+    "compare": "Save run for comparison",
+    "clear": "Clear comparison",
+    "saved": "Saved run",
+    "now": "Current run",
+    "model": "Model and assumptions",
+    "explain": "Nominal frequency is 50 Hz on a 1,000 MW base. A sustained load step L occurs at 2 s. Δf is frequency deviation, G is additional governor power and P is battery power, positive for discharge. H is measured in seconds.",
+    "limits": "Load damping is 20 MW/Hz. Governor gain is 300 MW/Hz with a 4 s time constant. Droop control respects battery power and energy limits. Efficiency is ideal and energy is in MWh. Forward Euler integration uses 0.01 s steps over 30 s. Network location and inverter delays are neglected.",
+    "enabled": "Enable BESS",
+    "replay": "Replay",
+    "loading": "Loading model…",
+    "control": "Controller",
+    "grid": "Grid",
+    "figure": "Teaching model"
+  },
+  "pubType": "Conference review paper · First author",
+  "paperLink": "Publisher’s article",
+  "phoneLabel": "Phone",
+  "mailLabel": "Email",
+  "height": "Base height (mm)",
+  "simCaption": "Webots simulation · 26 s",
+  "boostChart": {
+    "title": "Measured boost circuit efficiency",
+    "table": "View all 10 test points",
+    "input": "Input power",
+    "stage": "Boost stage",
+    "load": "At the load",
+    "note": "Each marker represents a bench test. Lines connect adjacent operating points."
+  },
+  "stockChart": {
+    "title": "Estimated annual savings per household",
+    "reduction": "Reduction",
+    "mass": "Waste avoided",
+    "savings": "Food value",
+    "note": "Projections assume 2 kg of weekly waste over 52 weeks."
+  },
+  "responseNote": "Ideal third-order Butterworth response, normalised to its peak."
+}
