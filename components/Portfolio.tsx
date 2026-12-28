@@ -462,8 +462,12 @@ export function Home(props: Props) {
             </h1>
             <p className="role">
               {t.role}
-              <i>/</i>
-              {t.focus}
+              {t.focus && (
+                <>
+                  <i>/</i>
+                  {t.focus}
+                </>
+              )}
             </p>
             <p className="bio">{t.bio}</p>
             <div className="place">
