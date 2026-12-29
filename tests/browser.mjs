@@ -59,6 +59,15 @@ try {
     assert.equal(response.status(), 200);
     await page.waitForTimeout(130);
     assert.ok(await get("h1").count());
+    assert.ok(
+      await get("style[data-site-css]").count(),
+      "Inline CSS missing at " + path,
+    );
+    assert.equal(
+      await get("body").evaluate((el) => getComputedStyle(el).margin),
+      "0px",
+      path,
+    );
     await check(path);
     const info = await page.evaluate(() =>
       [...document.querySelectorAll("a,link[rel=icon]")].map((n) => n.href),

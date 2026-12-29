@@ -103,6 +103,10 @@ print("Hello")
 
 如需从 GitHub 一键构建并发布，请看 [GitHub Pages 部署指南](DEPLOY-GITHUB.md)。
 
+生产构建会把样式写进每个 HTML 文件，避免发布后缓存页面引用失效的样式表。GitHub Pages 工作流还会在构建产物可用时保留最近两次成功发布的脚本、样式和字体。只保留 `_next/static` 下的资源，不复制旧页面或简历。
+
+本地生产预览运行时执行 `node tests/release.mjs`，检查外部样式加载失败时的布局与交互。如需回放缓存页面，可在命令末尾附上旧版 GitHub Pages 的 `artifact.tar` 路径。测试只替换中文首页的 HTML，所有静态资源均从测试站点请求。
+
 ## 免费静态部署
 
 1. 在 Cloudflare 免费账户的 Workers & Pages 中找 Pages 的 Direct Upload。可上传 dist 目录或其内容打成的 ZIP。确认 ZIP 顶层直接包含 index.html、_next、zh、en 等。不要上传源码包。
