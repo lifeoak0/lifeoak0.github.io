@@ -226,16 +226,20 @@ function Timeline({ t, lang }: Props) {
                 {w.city}
                 <span>{w.type}</span>
               </div>
-              <h3>
-                {w.name} · {w.position}
-              </h3>
+              <h3>{w.position}</h3>
+              <div className="employer">{w.name}</div>
               <Related ids={w.related} {...{ lang, t }} />
+              {w.result && (
+                <div className="workResult">
+                  <h4>{t.resultLabel}</h4>
+                  <p>{w.result}</p>
+                </div>
+              )}
               <ul>
                 {w.tasks.map((a) => (
                   <li key={a}>{a}</li>
                 ))}
               </ul>
-              {w.result && <p>{w.result}</p>}
               <Tags items={w.stack} />
             </article>
           ))}
@@ -654,8 +658,22 @@ export function Home(props: Props) {
           {t.aboutText.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          <h4>{t.careerLabel}</h4>
-          <p>{t.career}</p>
+          {!!t.career.length && (
+            <>
+              <div className="careerHeading">
+                <h3>{t.careerLabel}</h3>
+                {t.preferredLocations && <small>{t.preferredLocations}</small>}
+              </div>
+              <dl className="careerPaths">
+                {t.career.map(({ title, description }) => (
+                  <div key={title}>
+                    <dt>{title}</dt>
+                    <dd>{description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
         </div>
       </section>
       <Timeline {...props} />

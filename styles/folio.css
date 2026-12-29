@@ -358,6 +358,78 @@ h3,
 .essay > p {
   font-size: 1.05rem;
 }
+.careerHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 32px;
+}
+.careerHeading h3 {
+  margin: 0;
+  font: 650 1.32rem/1.4 var(--serif);
+}
+.careerPaths {
+  margin: 12px 0 0;
+}
+.careerPaths > div {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.8;
+}
+.careerPaths:lang(en) > div {
+  grid-template-columns: 8em 1fr;
+}
+.careerPaths dt {
+  font-weight: 600;
+}
+.careerPaths dd {
+  margin: 0;
+  color: var(--copy);
+  text-wrap: pretty;
+}
+@media (max-width: 999px) {
+  .careerPaths > div,
+  .careerPaths:lang(en) > div {
+    grid-template-columns: 1fr;
+  }
+}
+.employer {
+  color: var(--copy);
+  text-wrap: pretty;
+}
+.workResult {
+  margin: 16px 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.workResult h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.timeline .workResult p {
+  margin: 0;
+  color: var(--ink);
+}
+.timeline li {
+  text-wrap: pretty;
+}
+.timeline .tags {
+  overflow: hidden;
+  column-gap: 16px;
+}
+.timeline .tags span {
+  position: relative;
+}
+.timeline .tags span + span:before {
+  position: absolute;
+  right: 100%;
+  margin-right: 6px;
+}
 .timeline {
   padding-left: 0;
   border: 0;

@@ -139,9 +139,35 @@ try {
     assert.ok((await response.body()).toString("ascii", 0, 4) === "%PDF");
     await click(".scroll");
     assert.equal(new URL(page.url()).hash, "#about");
+    assert.equal(await get("#about .careerPaths dt").count(), 2);
+    await shot("about-" + lang);
     await click("nav a[href='#experience']");
     await click("details summary");
     assert.ok(await get("details[open]").count());
+    const education = get("#experience .split").first();
+    assert.equal(await education.locator("details li").count(), 6);
+    assert.doesNotMatch(
+      await education.innerText(),
+      /个人工程项目|Individual Engineering Project/,
+    );
+    assert.equal(await education.locator("a").count(), 0);
+    const result = get("#experience .workResult");
+    assert.match(await result.innerText(), /现场验收|acceptance tests/);
+    assert.ok(
+      await get('#experience a[href$="/projects/library/"]').isVisible(),
+    );
+    await result.scrollIntoViewIfNeeded();
+    await shot("experience-" + lang);
+    if (process.env.CAPTURES) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      for (const selector of [".careerHeading", ".workResult"]) {
+        await get(selector).evaluate((el) =>
+          el.scrollIntoView({ block: "center" }),
+        );
+        await shot("mobile-" + lang + selector);
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+    }
     await click(".intro .primary");
     for (const [idx, n] of [10, 3, 7, 2, 7, 0].entries()) {
       await get(".filters button").nth(idx).click();

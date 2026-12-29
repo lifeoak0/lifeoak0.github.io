@@ -4,14 +4,24 @@
   "first": "Yongcheng",
   "role": "Mechatronics Engineering Student",
   "focus": "Exploring Energy Storage & Power Systems",
-  "bio": "I study Mechatronic Engineering at Lancaster University. For my dissertation, I use GB grid frequency records, MATLAB and Simulink to study how synchronous generators and batteries regulate frequency together. My other work spans robot simulation, power electronics and system integration.",
+  "bio": "Yongcheng Liu studies Mechatronic Engineering at Lancaster University, with a focus on battery energy storage, grid frequency control and systems integration.",
   "place": "Lancaster, UK · Beijing, China",
   "langs": "Mandarin Chinese, English (IELTS 7.0)",
   "aboutText": [
-    "At Lancaster University, I use MATLAB and Simulink to study battery storage and grid frequency control. I have also designed a mobile robot chassis in SolidWorks, analysed the motion of a biped in Webots and tested power converters on the bench.",
-    "My dissertation starts with frequency records from Britain’s National Energy System Operator (NESO). I use them to estimate the imbalance between generation and demand. If a battery discharges heavily during one frequency dip, how much support can it provide when the next one arrives?"
+    "I am studying for a BEng (Hons) in Mechatronic Engineering at Lancaster University. My research focuses on battery storage and grid frequency control. My practical experience includes testing power converters, simulating bipedal robots and integrating an automated library inventory system on site.",
+    "My dissertation examines how batteries support grid frequency during successive disturbances. I use MATLAB to estimate power imbalances from frequency records published by Britain’s National Energy System Operator (NESO). In Simulink, I am modelling synchronous generators and battery storage together to assess how state of charge and power limits affect frequency recovery."
   ],
-  "career": "Renewables and storage, power systems, energy technology, technical product management, engineering project management and consulting. I am interested in roles in Shanghai and Beijing.",
+  "career": [
+    {
+      "title": "Technical consulting",
+      "description": "I aim to advise on grid integration for renewables and battery storage, using power system simulations and cost analysis to compare battery sizes and frequency control strategies."
+    },
+    {
+      "title": "Engineering management",
+      "description": "I am interested in coordinating electrical and control system design, managing schedules and risks, and supporting commissioning and acceptance testing on storage projects."
+    }
+  ],
+  "preferredLocations": "Preferred locations · Shanghai and Beijing",
   "interests": [
     "Battery energy storage systems (BESS)",
     "Power system dynamics",
@@ -35,11 +45,10 @@
         "Power Engineering",
         "Engineering Mechanics",
         "Analogue and Digital Electronics",
-        "Individual Engineering Project",
         "Power Electronics",
         "Mechatronic Systems and Automation"
       ],
-      "related": ["bess", "bradley-iii"],
+      "related": [],
       "logo": ""
     }
   ],
@@ -51,12 +60,11 @@
       "date": "Jun – Aug 2026",
       "city": "Beijing, China",
       "logo": "",
-      "result": "",
+      "result": "Set up the shelf cameras and helped the team test the full data path from book identification to the library’s back-end system. Took part in on-site acceptance tests for inventory and catalogue searches.",
       "related": ["library"],
       "tasks": [
-        "Helped deploy, test and carry out acceptance checks for the visual inventory system at Beijing City Library.",
-        "Adjusted shelf camera angles and coverage, and assisted with QR code and RFID recognition tests.",
-        "Checked network links and data transfer between cameras, edge devices and the back end, and helped troubleshoot faults."
+        "Adjusted camera angles to match the shelving layout and helped test QR code and RFID recognition.",
+        "Checked network connections and data transfer between cameras, edge devices and the server, and helped troubleshoot equipment faults."
       ],
       "stack": [
         "RFID",
@@ -143,15 +151,15 @@
       "demo": "",
       "cover": "",
       "stack": ["RFID", "Networking", "Edge Computing", "System Integration"],
-      "summary": "Assisted with the deployment and commissioning of a library inventory system using cameras, RFID and edge devices.",
+      "summary": "Set up shelf cameras, helped verify that book identifiers reached the library server and took part in on-site acceptance testing.",
       "sections": [
-        "Library inventory work connects identifiers captured on site with records in the library information system.",
+        "Beijing City Library uses identifiers captured at the shelves to support inventory checks and catalogue searches.",
         "",
-        "Support hardware deployment, read tests and integration.",
+        "Check camera coverage, test book identification and verify that inventory data reaches the server over the local network.",
         "Adjusted shelf camera angles and coverage, and assisted with QR code and RFID recognition tests.",
         "On-site cameras, RFID readers, edge devices and the library information system.",
         "Checked network links and data transfer between cameras, edge devices and the back end, and helped troubleshoot faults.",
-        "",
+        "Completed the camera adjustments and helped the team test data transfer from the shelves to the server. Participated in on-site acceptance tests for inventory and catalogue searches.",
         "",
         "",
         ""
@@ -476,6 +484,7 @@
   "play": "Play",
   "reset": "Reset",
   "careerLabel": "Career interests",
+  "resultLabel": "Key contributions",
   "languages": "Languages",
   "course": "Selected modules",
   "details": "View details",
