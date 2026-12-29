@@ -37,7 +37,7 @@ try {
     assert.equal(await columns(), 2, "Missing desktop styles");
     if (!archive) {
       assert.ok(await page.locator("style[data-site-css]").count());
-      assert.equal(await page.locator(".careerPaths dt").count(), 2);
+      assert.ok(await about.locator(".careerPaths").isVisible());
     }
     await page.locator(".picker button").click();
     await page.locator(".options button").nth(1).click();

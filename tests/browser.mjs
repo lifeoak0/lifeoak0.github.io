@@ -148,7 +148,8 @@ try {
     assert.ok((await response.body()).toString("ascii", 0, 4) === "%PDF");
     await click(".scroll");
     assert.equal(new URL(page.url()).hash, "#about");
-    assert.equal(await get("#about .careerPaths dt").count(), 2);
+    const copy = JSON.parse(fs.readFileSync("locales/" + lang + ".json", "utf8"));
+    assert.equal(await get("#about .careerPaths").innerText(), copy.career);
     await shot("about-" + lang);
     await click("nav a[href='#experience']");
     await click("details summary");

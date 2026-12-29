@@ -49,7 +49,7 @@ pnpm start
 复制现有对象添加记录。JSON 不支持注释或末尾多余逗号。公开配置中不要存放隐私信息，隐藏的字段也可能进入前端资源。仅填写本人有意公开的资料。本版网站和两份下载简历含联系邮箱。若需修改联系方式，请编辑 profile.json，执行 pnpm pdf 再执行 pnpm build，并核对生成的 PDF。
 
 - 教育使用 edu，state 写明在读、毕业、已录取或计划中。条件录取尚未入学，不能写成已取得硕士学位。classes 和 related 分别为课程数组和项目 id 数组。logo 仅填写已获授权的图片路径。
-- 关于我使用 aboutText。career 中每项包含方向名称 title 和具体内容 description，preferredLocations 填写意向城市。教育栏的 related 设为空数组可隐藏该校的项目链接。
+- 关于我使用 aboutText。career 填写职业方向与意向城市。教育栏的 related 设为空数组可隐藏该校的项目链接。
 - 工作使用 work。result 填写已确认的主要成果，tasks 列出个人职责。实习时间、城市与成果为空时不显示。北京数维的英文使用拼音转写并保留中文名，可在确认官方英文名后替换。
 - 项目使用 projects。id 选小写字母、数字与短横线，两种语言共用同一 id。categories 中 1 至 5 分别为学术研究、工程项目、软件开发、数据分析和个人作品。可填多个。summary 是概述，其后 sections 依次对应项目背景、研究问题、目标、个人贡献、技术架构、实现方法、实验结果、挑战、收获和未来方向。缺项保留空字符串，避免移动位置。支持 date、status、github、demo、cover 与 stack。没有封面时，三个初始项目使用内置工程示意图。
 - 学术研究使用 research。summary 是背景，sections 按 researchSections 中的标题排列。当前研究的问题和拟用指标根据研究方向整理，可随正式方案更新。现有论文题录和 BibTeX 位于 content/profile.json 的 publications。EI 标记依据作者提供的信息，project 字段关联同名项目。Bradley III 高度曲线使用原作业仿真日志抽样值，保存在 content/bradley-height-mm.json。

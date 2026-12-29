@@ -11,17 +11,7 @@
     "I am studying for a BEng (Hons) in Mechatronic Engineering at Lancaster University. My research focuses on battery storage and grid frequency control. My practical experience includes testing power converters, simulating bipedal robots and integrating an automated library inventory system on site.",
     "My dissertation examines how batteries support grid frequency during successive disturbances. I use MATLAB to estimate power imbalances from frequency records published by Britain’s National Energy System Operator (NESO). In Simulink, I am modelling synchronous generators and battery storage together to assess how state of charge and power limits affect frequency recovery."
   ],
-  "career": [
-    {
-      "title": "Technical consulting",
-      "description": "I aim to advise on grid integration for renewables and battery storage, using power system simulations and cost analysis to compare battery sizes and frequency control strategies."
-    },
-    {
-      "title": "Engineering management",
-      "description": "I am interested in coordinating electrical and control system design, managing schedules and risks, and supporting commissioning and acceptance testing on storage projects."
-    }
-  ],
-  "preferredLocations": "Preferred locations · Shanghai and Beijing",
+  "career": "Renewables and storage, power systems, energy technology, technical product management, engineering project management and consulting. I am interested in roles in Shanghai and Beijing.",
   "interests": [
     "Battery energy storage systems (BESS)",
     "Power system dynamics",

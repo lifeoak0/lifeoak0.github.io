@@ -658,20 +658,10 @@ export function Home(props: Props) {
           {t.aboutText.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          {!!t.career.length && (
+          {t.career && (
             <>
-              <div className="careerHeading">
-                <h3>{t.careerLabel}</h3>
-                {t.preferredLocations && <small>{t.preferredLocations}</small>}
-              </div>
-              <dl className="careerPaths">
-                {t.career.map(({ title, description }) => (
-                  <div key={title}>
-                    <dt>{title}</dt>
-                    <dd>{description}</dd>
-                  </div>
-                ))}
-              </dl>
+              <h3 className="careerHeading">{t.careerLabel}</h3>
+              <p className="careerPaths">{t.career}</p>
             </>
           )}
         </div>
